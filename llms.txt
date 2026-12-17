@@ -1,0 +1,45 @@
+# Taein Kwon
+
+> Research Scientist at Meta Reality Labs in Zurich working on Egocentric Embodied AI: learning from first-person physical interactions and internal human states to build AI for wearable assistants and robotics. Broader interests include embodied AI, egocentric vision, robotics, physiological sensing, wearable AI, human-AI interaction, multimodal models (VLMs and VLAs), and 3D vision.
+
+- Website: https://taeinkwon.com/
+- Publications Archive: https://taeinkwon.com/publications/
+- Google Scholar: https://scholar.google.com/citations?user=opM0MYEAAAAJ&hl=en
+- GitHub: https://github.com/taeinkwon
+- LinkedIn: https://www.linkedin.com/in/taein-kwon-91022192/
+- Email: taeinkwon90@gmail.com
+
+## Positions & Education
+
+- Research Scientist, Meta Reality Labs, Zurich, Switzerland (Oct 2025 - Present)
+- Postdoctoral Research Fellow, Visual Geometry Group (VGG), University of Oxford, UK - with Prof. Andrew Zisserman, SNSF Postdoc.Mobility Fellow (2024 - 2025)
+- PhD in Computer Science, ETH Zurich & Microsoft Spatial AI Lab, Zurich, Switzerland - with Prof. Marc Pollefeys (2018 - 2024)
+- MS in Electrical and Computer Engineering, UCLA (2018)
+- BS in Electrical and Electronic Engineering, Yonsei University (2015)
+
+## Academic Service, Awards & Dataset Impact
+
+- Area Chair: CVPR 2027, 3DV 2027
+- Selected Awards: Outstanding Paper Award at Korean AI Conference (2026); Best Poster Award at CVPR Interactive Physical AI Workshop (2026); CVPR Highlights (2025, 2026); ICCV Oral (2025); CVPR EgoVis Distinguished Paper Award (2024); CVPR Oral (2022)
+- Workshop & Challenge Organizer: HoloAssist Challenge Chair at CVPR EgoVis Workshop (2024-2026); Human Body, Hands, and Activities (HBHA) Workshop & H2O Challenge at ECCV 2022
+- Public Datasets & Ecosystem Impact:
+  - HoloAssist (ICCV 2023): 166-hour multimodal egocentric collaborative manipulation dataset, adopted for training and evaluating Physical AI and embodied reasoning foundation models including Google DeepMind's Gemini Robotics and NVIDIA Cosmos.
+  - H2O (ICCV 2021): First markerless 3D benchmark for bimanual hand-object manipulation in egocentric views, widely adopted across 3D hand-object pose estimation, action recognition, and dexterous robot manipulation/retargeting.
+  - Additional Benchmarks Created: EgoBody (ECCV 2022), EgoPressure (CVPR 2025), EgoXtreme (CVPR 2026), FS23K (BMVC 2026).
+
+## Selected Publications
+
+- Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion (IEEE RA-L 2027): https://doi.org/10.1109/LRA.2026.3752314
+- Relational Spatial Alignment for Vision-Language-Action Models (CoRL 2026): https://arxiv.org/pdf/2610.24705
+- PROSE: Training-Free Egocentric Scene Registration with Vision-Language Models (CoRL 2026): https://arxiv.org/abs/2606.16569
+- Recognising BSL Fingerspelling in Continuous Signing Sequences - FS23K (BMVC 2026): https://taeinkwon.com/projects/fs23k/
+- Multi Activity Sequence Alignment via Implicit Clustering (BMVC 2026): https://arxiv.org/abs/2503.12519
+- AHEAD: Anticipatory Hand-Driven Teleoperation via Human Intent Prediction (IROS 2026): https://arxiv.org/abs/2607.15172
+- EgoXtreme: A Dataset for Robust Object Pose Estimation in Egocentric Views under Extreme Conditions (CVPR 2026 Highlight, Best Poster Award at IPA Workshop): https://arxiv.org/abs/2603.25135
+- EgoWorld: Translating Exocentric View to Egocentric View using Rich Exocentric Observations (ICLR 2026): https://arxiv.org/abs/2506.17896
+- Understanding Co-speech Gestures in-the-wild - JEGAL (ICCV 2025 Oral): https://arxiv.org/abs/2503.22668
+- EgoPressure: A Dataset for Hand Pressure and Pose Estimation in Egocentric Vision (CVPR 2025 Highlight): https://arxiv.org/abs/2409.02224
+- HoloAssist: An Egocentric Human Interaction Dataset for Interactive AI Assistants in the Real World (ICCV 2023, CVPR EgoVis Distinguished Paper Award): https://holoassist.github.io/
+- EgoBody: Human Body Shape and Motion of Interacting People from Head-Mounted Devices (ECCV 2022): https://arxiv.org/pdf/2112.07642.pdf
+- CASA: Context-Aware Sequence Alignment using 4D Skeletal Augmentation (CVPR 2022 Oral): https://taeinkwon.com/projects/casa/
+- H2O: Two Hands Manipulating Objects for First Person Interaction Recognition (ICCV 2021): https://taeinkwon.com/projects/h2o/

@@ -1,397 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-   <meta charset="utf-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-   <meta name="description"
-      content="Recognising BSL Fingerspelling in Continuous Signing Sequences">
-   <meta name="keywords"
-      content="Fingerspelling; BSL;  deep learning; 3D hands; computer vision;">
-   <meta name="author" content="Taein Kwon">
-   <title>Recognising BSL Fingerspelling in Continuous Signing Sequences </title>
-
-
-   <meta name="twitter:card" content="summary_large_image" />
-   <meta name="twitter:title" content="Recognising BSL Fingerspelling in Continuous Signing Sequences" />
-   <meta name="twitter:description"
-      content="BRecognising BSL Fingerspelling in Continuous Signing Sequences." />
-   <meta name="twitter:image" content="https://taeinkwon.github.io/projects/fs23k/images/teasor_img.png" />
-   <meta name="twitter:image:alt" content="FS23K" />
-
-   <!-- Bootstrap core CSS -->
-   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-   <!-- Custom styles for this template -->
-   <link href="css/scrolling-nav.css" rel="stylesheet">
-   <!-- nice figures  -->
-   <!--<link rel="stylesheet" href="css/font-awesome.css">-->
-   <!--<link rel="icon" type="image/png" href="images/favicon.png">-->
-
-   <!-- Google tag (gtag.js) -->
-   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FKCZFTHTJN"></script>
-   <script>
-   window.dataLayer = window.dataLayer || [];
-   function gtag(){dataLayer.push(arguments);}
-   gtag('js', new Date());
-
-   gtag('config', 'G-FKCZFTHTJN');
-   </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FS23K | Recognising BSL Fingerspelling in Continuous Signing Sequences</title>
+  <meta name="description" content="A large-scale British Sign Language fingerspelling dataset and recognition model integrating bimanual hand and mouthing cues.">
+  <meta name="author" content="Taein Kwon">
+  <link rel="canonical" href="https://taeinkwon.com/projects/fs23k/">
+  <meta property="og:title" content="FS23K | Recognising BSL Fingerspelling in Continuous Signing Sequences">
+  <meta property="og:description" content="A large-scale British Sign Language fingerspelling dataset and recognition model integrating bimanual hand and mouthing cues.">
+  <meta property="og:url" content="https://taeinkwon.com/projects/fs23k/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://taeinkwon.com/projects/fs23k/images/teasor_img.webp">
+  <link rel="icon" href="../../images/favicon.png">
+  <link rel="stylesheet" href="../../stylesheet.css">
+  <script src="../../site.js" defer></script>
+  <meta name="citation_title" content="Recognising BSL Fingerspelling in Continuous Signing Sequences">
+  <meta name="citation_author" content="Alyssa Chan">
+  <meta name="citation_author" content="Taein Kwon">
+  <meta name="citation_author" content="Andrew Zisserman">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="BMVC">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://taeinkwon.com/projects/fs23k/#article",
+  "url": "https://taeinkwon.com/projects/fs23k/",
+  "headline": "Recognising BSL Fingerspelling in Continuous Signing Sequences",
+  "name": "Recognising BSL Fingerspelling in Continuous Signing Sequences",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Alyssa Chan"
+    },
+    {
+      "@type": "Person",
+      "name": "Taein Kwon",
+      "@id": "https://taeinkwon.com/#taein-kwon"
+    },
+    {
+      "@type": "Person",
+      "name": "Andrew Zisserman"
+    }
+  ],
+  "description": "A large-scale British Sign Language fingerspelling dataset and recognition model integrating bimanual hand and mouthing cues.",
+  "image": "https://taeinkwon.com/projects/fs23k/images/teasor_img.webp",
+  "datePublished": "2026",
+  "sameAs": "https://arxiv.org/abs/2603.19523",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "BMVC 2026 proceedings"
+  }
+}
+  </script>
 </head>
-
 <body id="page-top">
-   <!-- Navigation -->
-   <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
-      <div class="container">
-         <a class="navbar-brand js-scroll-trigger" href="#page-top">FS23K</a>
-         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
-            aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-         </button>
-         <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#about">About</a>
-               </li>
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#video">Video</a>
-               </li>
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#downloads">Downloads</a>
-
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#citation">Citation</a>
-               </li>
-                              </li>
-                  <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#ack">Acknowledgements</a>
-               </li>
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#team">Team</a>
-               </li>
-            </ul>
-         </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav aria-label="Main">
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#news">News</a>
+      <a href="../../index.html#research">Research</a>
+      <a href="../../publications/index.html">Publications</a>
+      <a href="../../index.html#mentoring">Mentoring</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="project">
+      <header id="about">
+        <p class="venue">FS23K · BMVC 2026</p>
+        <h1>Recognising BSL Fingerspelling in Continuous Signing Sequences</h1>
+        <p>Alyssa Chan*, <strong><a href="../../index.html">Taein Kwon</a>*</strong>, <a href="https://www.robots.ox.ac.uk/~az/">Andrew Zisserman</a></p>
+        <p class="affiliation">Visual Geometry Group, University of Oxford · * Equal contribution</p>
+        <div class="resources" id="downloads"><a href="https://arxiv.org/abs/2603.19523">Paper</a> <a href="https://github.com/chan-alyssa/Fingerspelling-Recognition/">Code</a> <a href="https://www.robots.ox.ac.uk/~vgg/data/bobsl/">Dataset</a> <a href="#citation">BibTeX</a></div>
+        <p class="project-lead">A large-scale British Sign Language fingerspelling dataset and recognition model integrating bimanual hand and mouthing cues.</p>
+      </header>
+      <figure><a href="images/teasor_img.webp"><img src="images/teasor_img.webp" alt="British Sign Language fingerspelling in continuous signing sequences"></a></figure>
+      <h2>Abstract</h2>
+      <p>Fingerspelling is a critical component of British Sign Language (BSL), used to spell proper names, technical terms, and words that lack established lexical signs. Fingerspelling recognition is challenging due to the rapid pace of signing and common letter omissions by native signers, while existing BSL fingerspelling datasets are either small in scale or temporally and letter-wise inaccurate. In this work, we introduce a new large-scale BSL fingerspelling dataset, FS23K, constructed using an iterative annotation framework. In addition, we propose a fingerspelling recognition model that explicitly accounts for bi-manual interactions and mouthing cues. As a result, with refined annotations, our approach halves the character error rate (CER) compared to the prior state of the art on fingerspelling recognition. These findings demonstrate the effectiveness of our method and highlight its potential to support future research in sign language understanding and scalable, automated annotation pipelines.</p>
+      <figure><a href="images/alph.webp"><img src="images/alph.webp" alt="BSL manual alphabet for a left-handed signer"></a><figcaption>BSL alphabet. Unlike many other sign languages, British Sign Language (BSL) employs bi-manual fingerspelling, which poses additional challenges for recognition due to frequent occlusions between the two hands. Note, these examples are for a left-handed signer.</figcaption></figure>
+      <h2 id="video">Fingerspelling detection</h2>
+      <figure><video controls muted playsinline loop preload="none" poster="images/TPTP1-still.webp" aria-label="Videos depicting fingerspelling detections (red dotted line). If fingerspelling is present, the line is at 1 and 0 if not present. The number of TP, FN and FP are shown as well. An event is considered a TP if the intersection over union (IoU) is above 0.5 and a FN otherwise." src="images/TPTP1.mp4"></video><figcaption>Videos depicting fingerspelling detections (red dotted line). If fingerspelling is present, the line is at 1 and 0 if not present. The number of TP, FN and FP are shown as well. An event is considered a TP if the intersection over union (IoU) is above 0.5 and a FN otherwise.</figcaption></figure>
+      <h2>Fingerspelling classification</h2>
+      <div class="clips">
+      <figure><video controls muted playsinline loop preload="none" poster="images/ian-still.webp" aria-label="Ian" src="images/ian.mp4"></video><figcaption>Ian</figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="images/dioxide-still.webp" aria-label="dioxide" src="images/dioxide.mp4"></video><figcaption>dioxide</figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="images/marshmallow-still.webp" aria-label="marshmallow" src="images/marshmallow.mp4"></video><figcaption>marshmallow</figcaption></figure>
       </div>
-   </nav>
-
-
-   <header class="bg-light text-black">
-      <div class="container text-center">
-         <h1>FS23K </h1>
-         <h2>Recognising BSL Fingerspelling in Continuous Signing Sequences</h2><br>
-         <div id="content">
-            <div id="content-inner">
-
-               <div class="section head">
-
-                  <div class="authors">
-                     <h5>
-                        <a href="">Alyssa Chan</a><sup>*</sup>&nbsp;
-                        <a href="https://www.taeinkwon.com">Taein Kwon</a><sup>*</sup>&nbsp;
-
-                        <a href="https://www.robots.ox.ac.uk/~az/">Andrew Zisserman</a>&nbsp;
-
-                        <h5>
-                  </div>
-
-                  <div class="affiliations">
-                     <h5>
-                        <a href="https://www.robots.ox.ac.uk/~vgg/index.html">VGG, University of Oxford</a>&nbsp;
-                        <h5>
-                  </div>
-
-
-                  <div class="downloads">
-                     <br>
-                     <h3>
-                        <a class="publink" href="https://arxiv.org/abs/2603.19523" target="_blank"
-                           style="text-decoration: none"> Paper <i class="fa fa-print"></i></a> &nbsp;&nbsp;
-                        <a class="publink" href="https://github.com/chan-alyssa/Fingerspelling-Recognition/" target="_blank"
-                           style="text-decoration: none"> Code <i class="fa fa-github"></i></a> &nbsp;&nbsp;
-                           <a class="publink" href="https://www.robots.ox.ac.uk/~vgg/data/bobsl/" target="_blank"
-                           style="text-decoration: none"> Dataset <i class="fa fa-database"></i></a>&nbsp;&nbsp;
-                        <h3>
-                  </div>
-
-               </div>
-
-
-               <!-- <br> -->
-
-
-            </div>
-   </header>
-
-
-
-   
-   <section id="about" class="about-section">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <p class="lead text-justify">
-               </p>
-               <br> <br>
-               <div class="img-wide text-center">
-                  <p><img class="img-fluid" alt="teaser" src="images/teasor_img.png"></p>
-               </div>
-               <br><br>
-
-               <section id="video" class="">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 mx-auto" >
-
-        <h2 class="section-title-tc">Fingerspelling Detection</h2>
-
-         <video width="100%" controls>
-          <source src="images/TPTP1.mov" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-
-        <!-- <video width="100%" controls>
-          <source src="images/demo.mov" type="video/mp4">
-          Your browser does not support the video tag.
-        </video> -->
-
-        <!-- <video width="100%" controls>
-          <source src="images/demo2.mov" type="video/mp4">
-          Your browser does not support the video tag.
-        </video> -->
-        Videos depicting fingerspelling detections (red dotted line). 
-        If fingerspelling is present, the line is at 1 and 0 if not present. 
-        The number of TP, FN and FP are shown as well. An event is considered a TP if the intersection over union (IoU) is above 0.5 and a FN otherwise.
-        <br><br>
-
-        <h2 class="section-title-tc">Fingerspelling Classification</h2>
-
-<div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
-
-  <video width="30%" controls>
-    <source src="images/ian.mov" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-
-  <video width="30%" controls>
-    <source src="images/dioxide.mov" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-
-  <video width="30%" controls>
-    <source src="images/marshmallow.mov" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-
-</div>
-        Many GT word entries have two items present, for example DD (dioxide). In this case the bracketed word is the associated word (dioxide) and the letters are what is being spelt (DD). We also present the character error rate (CER), which is the number of substitutions, deletions and insertions required to change the predicted word into the ground truth.
-      </div>
-    </div>
-  </div>
-</section>
-
-               <p class="lead text-justify">
-Fingerspelling is a critical component of British Sign Language (BSL), used to spell proper names, technical terms, and words that lack established lexical signs. 
-Fingerspelling recognition is challenging due to the rapid pace of signing and common letter omissions by native signers, while existing BSL fingerspelling datasets are either small in scale or temporally and letter-wise inaccurate.
-In this work, we introduce a new large-scale BSL fingerspelling dataset, FS23K, constructed using an iterative annotation framework. In addition, we propose a fingerspelling recognition model that explicitly accounts for bi-manual interactions and mouthing cues. As a result, with refined annotations, 
-our approach halves the character error rate (CER) compared to the prior state of the art on fingerspelling recognition.
-These findings demonstrate the effectiveness of our method and highlight its potential to support future research in sign language understanding and scalable, automated annotation pipelines. 
-               </p>
-
-
-                  <p><img class="w-100 img-fluid" alt="two-hands-fingerspelling" src="images/alph.png"><br>
-                   BSL alphabet. Unlike many other sign languages, British Sign Language (BSL) employs bi-manual fingerspelling, which poses additional challenges for recognition due to frequent occlusions between the two hands.  Note, these examples are for a left-handed signer.
-</p>
-                    
-
-             
-               <div class="img-wide text-center"></div>
-               <br><br>
-               <h2>FS23K Dataset</h2>
-                              FS23K contains 2 datasets: temporal boundaries (133K) and words (23K).
-These datasets derive from the BOBSl dataset, which contains over 1400 hours of interpreted data from the BBC. We make use of the Transpeller automated annotations (also from BOBSL), which contain noisy automatic annotations.
-The temporal boundaries dataset contain cleaned, time-aligned entries from the Transpeller automatic annotations, with false positives and unavailable videos removed.
-The word-level dataset is a subset of the temporal boundaries dataset, where the word is fully spelt out and all letters are present. Often when fingerspelling, signers abbreviate words so only 'd' is spelt to communicate 'Darwin'.
-<br><br>               
-<p class="text-center"><img class="w-75 img-fluid" alt="comparison_table" src="images/dataset_stats.png"><br>
- The number of letters, frames and hours refers to the FSK23 word level dataset.</p>
-              
-               
-
-               <p><img class="w-100 img-fluid" alt="comparison_table" src="images/histogram.png"><br>
-               Histogram of letter distribution in FS23K. The letters a (16,577) and e (13,754) occur most frequently, whereas q (143) and x (322) appear least often. This imbalance reflects the natural distribution of letters in in-the-wild BBC broadcast data.
-              </p>
-                <br>
-<!-- 
-                <p><img class="w-100 img-fluid" alt="dataset_construction" src="images/dataset_construction.png"></p>
-                    Dataset Construction. To construct FS23K, we employ a multi-stage iterative annotation strategy. Starting from a small set of strong annotations from the CSLR fingerspelling training set, we progressively re-annotate noisy pseudo annotations from the Transpeller dataset. 
-    During this iterative process, increasingly reliable annotations are accepted as the classifier improves through training on the expanding dataset. -->
-                            
-               <br><br>
-         <h2>Network Architecture</h2>
-                  <p><img class="w-100 img-fluid" alt="pipeline" src="images/pipeline2.png"></p>
-                     Fingerspelling recognition network architecture. The model leverages two complementary feature modalities: lip features extracted using AUTO-AVSR and hand features obtained from HAMER. 
-    Each modality is first passed through an individual linear projection to align feature dimensions, followed by separate Transformer encoders. 
-    The encoded features are then concatenated and further processed by a Transformer encoder. 
-    Finally, a two-layer MLP predicts per-frame letter labels, which are also used as inputs to the CTC decoder. 
-    The numbers beside the arrows indicate feature dimensions.
-    The implementation is publicly available on
-<a href="https://github.com/chan-alyssa/Fingerspelling-Recognition/" target="_blank" rel="noopener noreferrer">GitHub</a>.
-</p>
-
-<br><br>
-               <h2>Results</h2>
-                  <p><img class="w-100 img-fluid" alt="result" src="images/results2.png"></p>
-                     Example correct fingerspelling predictions.
-Top: a subset of the video frames with corresponding letters.
-Bottom: full-word predictions from Transpeller and our model with character error rates (CER).
-Colours indicate correct letters (<span style="color: green;">green</span>), substitutions (<span style="color: red;">red</span>), and insertions/deletions (<span style="color: blue;">blue</span>).
-<br> 
-<small>[1]  K. R. Prajwal, H. Bull, L. Momeni, S. Albanie, G. Varol, and
-A. Zisserman. Weakly-supervised fingerspelling recognition in british
-sign language videos. In British Machine Vision Conference, 2022.
-</small>
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-
-
-
-
-
-
-
-   <section id="downloads" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2>Downloads</h2> <br>
-               <h2 class="img-wide text-center">
-                  <a class="publink" href="https://arxiv.org/abs/2603.19523" target="_blank"
-                     style="text-decoration: none"> Paper <i class="fa fa-print"></i></a>
-                  &nbsp;&nbsp;
-                  <a class="publink" href="https://github.com/chan-alyssa/Fingerspelling-Recognition/" target="_blank"
-                     style="text-decoration: none"> Code <i class="fa fa-github"></i></a>
-                  &nbsp;&nbsp;
-                  <a class="publink" href="https://www.robots.ox.ac.uk/~vgg/data/bobsl/" target="_blank"
-                        style="text-decoration: none"> Dataset <i class="fa fa-database"></i></a>&nbsp;&nbsp;
-                  &nbsp;&nbsp;
-               </h2>
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-
-   <section id="citation" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2 class="section-title-tc">Citation</h2>
-               <br>
-               <a class="publink" target="_blank" href="https://arxiv.org/abs/2603.19523"><b>
-               Recognising BSL Fingerspelling in Continuous Signing Sequencesn</b><br></a>
-               Alyssa Chan*, Taein Kwon*, Andrew Zisserman<br>
-               <span style="font-size: 0.8em;">* Co-first authors</span>
-               <br><br>
-               <pre style="display: block; background-color: #f5f5f5; border: 1px solid #ccc; border-radius: 4px">
-@article{chan2026recognising,
+      <p>A signer may spell only part of a word. For example, "DD (dioxide)" means the signer spelt DD to refer to dioxide. The character error rate measures substitutions, deletions and insertions relative to the length of the reference sequence.</p>
+      <h2>The FS23K dataset</h2>
+      <p>FS23K includes 133K fingerspelling segments with temporal boundaries and 23K fully spelt words. We refined automatic Transpeller annotations for BOBSL, a dataset drawn from over 1,400 hours of interpreted BBC broadcasts. We removed false detections and unavailable videos and aligned the annotations in time. The word-level subset excludes abbreviated spellings, such as a single "d" for "Darwin".</p>
+      <figure><a href="images/dataset_stats.webp"><img src="images/dataset_stats.webp" alt="Fingerspelling dataset statistics"></a><figcaption>The number of letters, frames and hours refers to the FS23K word level dataset.</figcaption></figure>
+      <figure><a href="images/histogram.webp"><img src="images/histogram.webp" alt="Frequency of each letter in FS23K"></a><figcaption>Histogram of letter distribution in FS23K. The letters a (16,577) and e (13,754) occur most frequently, whereas q (143) and x (322) appear least often. This imbalance reflects the natural distribution of letters in in-the-wild BBC broadcast data.</figcaption></figure>
+      <h2>Network architecture</h2>
+      <figure><a href="images/pipeline2.webp"><img src="images/pipeline2.webp" alt="FS23K model using hand and lip features"></a><figcaption>Fingerspelling recognition network architecture. The model leverages two complementary feature modalities: lip features extracted using AUTO-AVSR and hand features obtained from HAMER. Each modality is first passed through an individual linear projection to align feature dimensions, followed by separate Transformer encoders. The encoded features are then concatenated and further processed by a Transformer encoder. Finally, a two-layer MLP predicts per-frame letter labels, which are also used as inputs to the CTC decoder. The numbers beside the arrows indicate feature dimensions.</figcaption></figure>
+      <h2>Results</h2>
+      <figure><a href="images/results2.webp"><img src="images/results2.webp" alt="Comparison with Transpeller"></a><figcaption>Example correct fingerspelling predictions. Top: a subset of the video frames with corresponding letters. Bottom: full-word predictions from Transpeller and our model with character error rates (CER). Colours indicate correct letters (green), substitutions (red), and insertions/deletions (blue).</figcaption></figure>
+      <p class="ref">[1] K. R. Prajwal, H. Bull, L. Momeni, S. Albanie, G. Varol, and A. Zisserman. Weakly-supervised fingerspelling recognition in british sign language videos. In British Machine Vision Conference, 2022.</p>
+      <h2 id="citation">Citation</h2>
+      <pre><code>@article{chan2026recognising,
   title={Recognising BSL Fingerspelling in Continuous Signing Sequences},
   author={Chan, Alyssa and Kwon, Taein and Zisserman, Andrew},
   journal={arXiv preprint arXiv:2603.19523},
   year={2026}
-}               </pre>
-            </div>
-         </div>
+}</code></pre>
+      <h2 id="ack">Acknowledgements</h2>
+      <p>This research is funded by the UKRI EPSRC Programme Grant SignGPT EP/Z535370/1, an SNSF Postdoc.Mobility Fellowship P500PT_225450, and a Royal Society Research Professorship RSRP\R\241003. We are grateful for comments from Ryan Wong.</p>
+      <h2 id="team">Team</h2>
+      <div class="team">
+        <figure><img loading="lazy" src="images/teams/alyssa_chan.webp" alt=""><figcaption>Alyssa Chan</figcaption></figure>
+        <figure><img loading="lazy" src="images/teams/taein.webp" alt=""><figcaption>Taein Kwon</figcaption></figure>
+        <figure><img loading="lazy" src="images/teams/andrew_zisserman.webp" alt=""><figcaption>Andrew Zisserman</figcaption></figure>
       </div>
-   </section>
-
-
-
-
-   <section id="ack" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2 class="section-title-tc">Acknowledgements</h2>
-               <br>
-               This research is funded by the UKRI EPSRC Programme Grant SignGPT EP/Z535370/1, an SNSF Postdoc.Mobility Fellowship P500PT_225450, 
-               and a Royal Society Research Professorship RSRP\R\241003. We are grateful for comments from Ryan Wong.
-               <br><br>
-               
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-   <section id="team" class="team-section">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2 class="section-title-tc">Team</h2>
-               <div class="text-center">
-                  <table>
-                     <tr>
-                        
-                        <th> <img src="images/teams/alyssa_chan.jpg" width="175" height="175" border="0"> </th>
-                        <th> <img src="images/teams/taein.jpg" width="175" height="175" border="0"> </th>
-                        <th> <img src="images/teams/andrew_zisserman.jpg" width="175" height="175" border="0"> </th>
-                     </tr>
-
-                     <tr>
-                        <td> Alyssa Chan </td>
-                        <td> Taein Kwon </td>
-                        <td> Andrew Zisserman </td>
-                  </table>
-
-               </div>
-            </div>
-         </div>
-      </div>
-   </section>
-
-   <section id="contact" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2>Contact</h2>
-               <br>For questions, please contact <a
-                  href="mailto:alyssa_chan@hotmail.com">Alyssa Chan</a> and <a
-                  href="mailto:taeinkwon90@gmail.com">Taein Kwon</a>
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-
-
-
-
-
-
-
-   <!-- Footer -->
-   <footer class="py-5 bg-dark">
-      <div class="container">
-         <p class="m-0 text-center text-white">Copyright &copy; University of Oxford 2026</p>
-         <p style="text-align:right;font-size:small;" class="text-white">
-            template from <a href="https://markomih.github.io/">Marko Mihajlovic</a> and <a
-               href="https://sanweiliti.github.io/LEMO/LEMO.html">Siwei Zhang</a>
-         </p>
-      </div>
-      <!-- /.container -->
-   </footer>
-   <!-- Bootstrap core JavaScript -->
-   <script src="vendor/jquery/jquery.min.js"></script>
-   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-   <!-- Plugin JavaScript -->
-   <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-   <!-- Custom JavaScript for this theme -->
-   <script src="js/scrolling-nav.js"></script>
+      <h2 id="contact">Contact</h2>
+      <p><a href="mailto:alyssa_chan@hotmail.com">Alyssa Chan</a> and <a href="mailto:taeinkwon90@gmail.com">Taein Kwon</a></p>
+    </article>
+  </main>
+  <footer>
+    <div><a href="../../index.html#about">Taein Kwon</a><a href="#page-top">Back to top ↑</a></div>
+    <small>© University of Oxford 2026 · Original template by <a href="https://markomih.github.io/">Marko Mihajlovic</a> and <a href="https://sanweiliti.github.io/LEMO/LEMO.html">Siwei Zhang</a>.</small>
+  </footer>
 </body>
-
 </html>

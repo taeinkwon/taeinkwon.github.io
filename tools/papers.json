@@ -1,0 +1,281 @@
+[
+  {
+    "id": "microgesture",
+    "title": "Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion",
+    "selected": true,
+    "year": 2027,
+    "venue": "RA-L",
+    "distinction": "",
+    "authors": "<strong>Taein Kwon</strong>, Ergys Ristani, <a href=\"https://donghokang.net/\">Dongho Kang</a>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>, <a href=\"https://www.liguan.org/home\">Li Guan</a>",
+    "notes": "",
+    "image": "images/microgesture.webp",
+    "lead": "Fusing egocentric hand tracking with inertial signals from a lightweight IMU glove for real-time microgesture recognition.",
+    "summary": "We propose a microgesture recognition system that fuses egocentric hand tracking with inertial sensing from a lightweight IMU glove. Our Transformer-based framework models cross-modal timing to enable robust, real-time microgesture interaction for VR and wearable devices.",
+    "links": {
+      "Paper": "https://doi.org/10.1109/LRA.2026.3752314"
+    },
+    "doi": "10.1109/LRA.2026.3752314",
+    "journal": "IEEE Robotics and Automation Letters"
+  },
+  {
+    "id": "rsa",
+    "title": "Relational Spatial Alignment for Vision-Language-Action Models",
+    "selected": true,
+    "year": 2026,
+    "venue": "CoRL",
+    "distinction": "",
+    "authors": "Chaoran Zhu, Hengyi Wang, Chenglin Cui, Yazhe Wan, <strong>Taein Kwon**</strong>, <a href=\"https://cj-oh.github.io/\">Changjae Oh**</a>",
+    "notes": "** Equal supervision and corresponding authorship",
+    "image": "images/rsa.webp",
+    "lead": "Injecting 3D spatial awareness into vision-language-action models via pairwise relational alignment across views.",
+    "summary": "We introduce a relational alignment method for injecting 3D spatial awareness into vision-language-action models without compromising their original expressivity. Instead of directly matching 3D features, we align pairwise spatial relationships within and across views, improving spatial reasoning and open-world generalization across robot manipulation tasks.",
+    "links": {
+      "Project": "https://qm-ipalab.github.io/RIGID/",
+      "Paper": "https://arxiv.org/pdf/2610.24705",
+      "Code": "https://github.com/QM-IPAlab/RIGID"
+    }
+  },
+  {
+    "id": "prose",
+    "title": "PROSE: Training-Free Egocentric Scene Registration with Vision-Language Models",
+    "selected": false,
+    "year": 2026,
+    "venue": "CoRL",
+    "distinction": "",
+    "authors": "Zhiang Chen*, Nahyuk Lee*, Boyang Sun, <strong>Taein Kwon</strong>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>, <a href=\"https://zuriabauer.com/\">Zuria Bauer**</a>, <a href=\"https://sunghwanhong.github.io/\">Sunghwan Hong**</a>",
+    "notes": "* Equal contribution · ** Equal supervision",
+    "image": "images/prose.webp",
+    "lead": "Training-free temporal registration of egocentric RGB captures using 3D scene graphs and vision-language object matching.",
+    "summary": "PROSE is a training-free method for registering egocentric RGB captures across time. It combines foundation-model-based 3D scene graphs with vision-language model object matching and geometric verification, requiring no depth sensor, training, or annotated graphs while outperforming existing registration baselines.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2606.16569"
+    }
+  },
+  {
+    "id": "masa",
+    "title": "Multi Activity Sequence Alignment via Implicit Clustering",
+    "selected": false,
+    "year": 2026,
+    "venue": "BMVC",
+    "distinction": "",
+    "authors": "<strong>Taein Kwon</strong>, Zador Pataki, Mahdi Rad, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>",
+    "notes": "",
+    "image": "images/masa.webp",
+    "lead": "Aligning multi-activity video sequences across different execution speeds via implicit clip-level clustering.",
+    "summary": "We propose a sequence alignment framework for unconstrained multi-activity videos using implicit clustering. By jointly performing clip-level clustering and frame-level temporal alignment with dual augmentations, the model learns discriminative representations across H2O, PennAction, and IKEA ASM.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2503.12519"
+    }
+  },
+  {
+    "id": "fs23k",
+    "title": "Recognising BSL Fingerspelling in Continuous Signing Sequences",
+    "selected": false,
+    "year": 2026,
+    "venue": "BMVC",
+    "distinction": "",
+    "authors": "Alyssa Chan*, <strong>Taein Kwon*</strong>, <a href=\"https://www.robots.ox.ac.uk/~az/\">Andrew Zisserman</a>",
+    "notes": "* Equal contribution",
+    "image": "images/fs23k.webp",
+    "lead": "A large-scale British Sign Language fingerspelling dataset and recognition model integrating bimanual hand and mouthing cues.",
+    "summary": "We introduce FS23K, a large-scale BSL fingerspelling dataset constructed through an iterative annotation pipeline over 1,400 hours of interpreted broadcasts, together with a recognition architecture that explicitly models bimanual hand interactions and lip/mouthing cues.",
+    "links": {
+      "Project": "projects/fs23k/index.html",
+      "Paper": "https://arxiv.org/abs/2603.19523",
+      "Code": "https://github.com/chan-alyssa/Fingerspelling-Recognition/"
+    }
+  },
+  {
+    "id": "ahead",
+    "title": "AHEAD: Anticipatory Hand-Driven Teleoperation via Human Intent Prediction",
+    "selected": true,
+    "year": 2026,
+    "venue": "IROS",
+    "distinction": "",
+    "authors": "Seok Joon Kim, Junho Lee, Federica Spinola, <strong>Taein Kwon</strong>, Mohsen Moghaddam",
+    "notes": "",
+    "image": "images/AHEAD.webp",
+    "lead": "Real-time VR robot teleoperation that anticipates target grasp objects and placement slots from 3D hand and head motion.",
+    "summary": "We present AHEAD, a real-time VR teleoperation system that anticipates operator intent for proactive, hand-driven robot control. AHEAD processes a short window of 3D hand and head signals alongside scene context through an attention-based classifier to predict the intended grasp object and placement slot before motion completion.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2607.15172"
+    }
+  },
+  {
+    "id": "egoxtreme",
+    "title": "EgoXtreme: A Dataset for Robust Object Pose Estimation in Egocentric Views under Extreme Conditions",
+    "selected": true,
+    "year": 2026,
+    "venue": "CVPR",
+    "distinction": "Highlight · Best Poster Award, IPA Workshop",
+    "authors": "Taegyoon Yoon, Yegyu Han, Seojin Ji, Jaewoo Park, Sojeong Kim, <strong>Taein Kwon**</strong>, <a href=\"https://sites.google.com/site/hskiminthebody\">Hyung-Sin Kim**</a>",
+    "notes": "** Equal supervision and corresponding authorship",
+    "image": "images/egoxtreme.webp",
+    "lead": "A large-scale Project Aria benchmark for egocentric 6D object pose estimation under extreme lighting, motion blur, and smoke.",
+    "summary": "EgoXtreme is a large-scale benchmark designed for robust egocentric 6D object pose estimation under adverse visual conditions. Captured across three scenarios and eight illumination settings - including severe motion blur and smoke - it systematically exposes failure modes of current 6D pose estimators.",
+    "links": {
+      "Project": "https://taegyoun88.github.io/EgoXtreme/",
+      "Paper": "https://arxiv.org/abs/2603.25135",
+      "Code": "https://github.com/taegyoun88/EgoXtreme"
+    }
+  },
+  {
+    "id": "egoworld",
+    "title": "EgoWorld: Translating Exocentric View to Egocentric View using Rich Exocentric Observations",
+    "selected": true,
+    "year": 2026,
+    "venue": "ICLR",
+    "distinction": "",
+    "authors": "<a href=\"https://redorangeyellowy.github.io/\">Junho Park</a>, <a href=\"https://www.linkedin.com/in/andrew-sangwoo-ye-97a175199/\">Andrew Sangwoo Ye</a>, <strong>Taein Kwon</strong>",
+    "notes": "",
+    "image": "images/EgoWorld.webp",
+    "lead": "A two-stage framework translating third-person observations, depth, and 3D hand poses into first-person views.",
+    "summary": "We introduce EgoWorld, a two-stage framework that synthesizes egocentric views from rich exocentric observations, combining third-person RGB video with depth maps, 3D hand poses, and textual descriptions.",
+    "links": {
+      "Project": "https://redorangeyellowy.github.io/EgoWorld/",
+      "Paper": "https://arxiv.org/abs/2506.17896"
+    }
+  },
+  {
+    "id": "jegal",
+    "title": "Understanding Co-speech Gestures in-the-wild",
+    "selected": false,
+    "year": 2025,
+    "venue": "ICCV",
+    "distinction": "Oral",
+    "authors": "<a href=\"https://sindhu-hegde.github.io/\">Sindhu B Hegde*</a>, <a href=\"https://www.robots.ox.ac.uk/~prajwal/\">K R Prajwal*</a>, <strong>Taein Kwon</strong>, <a href=\"https://scholar.google.co.uk/citations?user=UZ5wscMAAAAJ&amp;hl=en\">Andrew Zisserman</a>",
+    "notes": "* Equal contribution",
+    "image": "images/jegal.webp",
+    "lead": "A joint embedding space linking co-speech hand gestures, audio, and language in the wild.",
+    "summary": "We introduce JEGAL, a Joint Embedding space for Gestures, Audio, and Language. Our semantic gesture representations support multiple downstream tasks including cross-modal retrieval, spotting gestured words, and active speaker identification from gestures alone.",
+    "links": {
+      "Project": "https://www.robots.ox.ac.uk/~vgg/research/jegal/",
+      "Paper": "https://arxiv.org/abs/2503.22668",
+      "Code": "https://github.com/Sindhu-Hegde/jegal"
+    }
+  },
+  {
+    "id": "egopressure",
+    "title": "EgoPressure: A Dataset for Hand Pressure and Pose Estimation in Egocentric Vision",
+    "selected": true,
+    "year": 2025,
+    "venue": "CVPR",
+    "distinction": "Highlight",
+    "authors": "<a href=\"https://yiming-zhao.github.io/\">Yiming Zhao*</a>, <strong>Taein Kwon*</strong>, <a href=\"https://paulstreli.com/\">Paul Streli*</a>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>, <a href=\"https://www.christianholz.net/\">Christian Holz</a>",
+    "notes": "* Equal contribution",
+    "image": "images/egopressure.webp",
+    "lead": "An egocentric hand-surface interaction dataset pairing synchronized 3D hand meshes with high-resolution contact pressure.",
+    "summary": "We introduce EgoPressure, a dataset of egocentric touch contact and pressure interactions pairing first-person video with 3D hand pose meshes and fine-grained pressure intensities across contact regions.",
+    "links": {
+      "Project": "https://yiming-zhao.github.io/EgoPressure/",
+      "Paper": "https://arxiv.org/abs/2409.02224"
+    }
+  },
+  {
+    "id": "holoassist",
+    "title": "HoloAssist: An Egocentric Human Interaction Dataset for Interactive AI Assistants in the Real World",
+    "selected": true,
+    "year": 2023,
+    "venue": "ICCV",
+    "distinction": "EgoVis Distinguished Paper Award",
+    "authors": "<a href=\"https://xinw.ai/\">Xin Wang*</a>, <strong>Taein Kwon*</strong>, <a href=\"https://radmahdi.github.io/Home.html\">Mahdi Rad</a>, <a href=\"http://people.csail.mit.edu/bpan/\">Bowen Pan</a>, <a href=\"https://scholar.google.com/citations?user=YH17Fj0AAAAJ&amp;hl=en\">Ishani Chakraborty</a>, <a href=\"https://seanandrist.com/\">Sean Andrist</a>, Dan Bohus, Ashley Feniello, <a href=\"https://btekin.github.io/\">Bugra Tekin</a>, <a href=\"https://www.microsoft.com/en-us/research/people/fevieira/\">Felipe Vieira Frujeri</a>, <a href=\"https://neelj.com/\">Neel Joshi</a>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>",
+    "notes": "* Equal contribution",
+    "image": "images/holoassist.webp",
+    "lead": "A 166-hour multimodal egocentric dataset of two-person collaborative manipulation for proactive AI assistants, adopted in Physical AI foundation models including Google DeepMind's Gemini Robotics and NVIDIA Cosmos.",
+    "summary": "HoloAssist is a large-scale multimodal egocentric human interaction dataset in which an operator and an instructor collaboratively complete physical manipulation tasks across 350 pairs. Augmented with fine-grained action, mistake, intervention, and conversational annotations, it serves as a core training and evaluation benchmark for Physical AI and embodied reasoning models, including Google DeepMind's Gemini Robotics and NVIDIA Cosmos.",
+    "links": {
+      "Project": "https://holoassist.github.io/",
+      "Paper": "https://openaccess.thecvf.com/content/ICCV2023/papers/Wang_HoloAssist_an_Egocentric_Human_Interaction_Dataset_for_Interactive_AI_Assistants_ICCV_2023_paper.pdf",
+      "Supplement": "https://openaccess.thecvf.com/content/ICCV2023/supplemental/Wang_HoloAssist_an_Egocentric_ICCV_2023_supplemental.pdf",
+      "arXiv": "https://arxiv.org/abs/2309.17024"
+    }
+  },
+  {
+    "id": "casar",
+    "title": "CaSAR: Contact-aware Skeletal Action Recognition",
+    "selected": false,
+    "year": 2023,
+    "venue": "Technical report",
+    "distinction": "",
+    "authors": "Junan Lin*, Zhichao Sun*, Enjie Cao*, <strong>Taein Kwon</strong>, <a href=\"https://radmahdi.github.io/Home.html\">Mahdi Rad</a>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>",
+    "notes": "* Equal contribution",
+    "image": "images/casar.webp",
+    "lead": "Modeling spatial contact and non-contact hand-object joint distances for skeletal action recognition.",
+    "summary": "Contact-aware Skeletal Action Recognition (CaSAR) models hand-object interactions through spatial representations of contact joints and non-contact joints across each frame of an action sequence to improve skeletal action classification.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2309.10001"
+    }
+  },
+  {
+    "id": "egobody",
+    "title": "EgoBody: Human Body Shape and Motion of Interacting People from Head-Mounted Devices",
+    "selected": false,
+    "year": 2022,
+    "venue": "ECCV",
+    "distinction": "",
+    "authors": "<a href=\"https://vlg.inf.ethz.ch/team/Siwei-Zhang.html\">Siwei Zhang</a>, <a href=\"https://qianlim.github.io/\">Qianli Ma</a>, <a href=\"https://yz-cnsdqz.github.io/\">Yan Zhang</a>, <a href=\"https://ethz.ch/en.html\">Zhiyin Qian</a>, <strong>Taein Kwon</strong>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>, <a href=\"https://fbogo.github.io/\">Federica Bogo</a>, <a href=\"https://vlg.inf.ethz.ch/team/Prof-Dr-Siyu-Tang.html\">Siyu Tang</a>",
+    "notes": "",
+    "image": "images/egobody.webp",
+    "lead": "A multimodal dataset of 3D human body shape, pose, and motion during social interactions from head-mounted and multi-view cameras.",
+    "summary": "EgoBody is a large-scale dataset of 3D human body shape, pose, and motion of interacting people in 3D scenes, pairing third-person Azure Kinect streams with first-person HoloLens2 captures.",
+    "links": {
+      "Project": "https://sanweiliti.github.io/egobody/egobody.html",
+      "Paper": "https://arxiv.org/pdf/2112.07642.pdf",
+      "Code": "https://github.com/sanweiliti/EgoBody"
+    }
+  },
+  {
+    "id": "casa",
+    "title": "Context-Aware Sequence Alignment using 4D Skeletal Augmentation",
+    "selected": true,
+    "year": 2022,
+    "venue": "CVPR",
+    "distinction": "Oral",
+    "authors": "<strong>Taein Kwon</strong>, <a href=\"https://btekin.github.io/\">Bugra Tekin</a>, <a href=\"https://inf.ethz.ch/people/person-detail.MjYyNzgw.TGlzdC8zMDQsLTg3NDc3NjI0MQ==.html\">Siyu Tang</a>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>",
+    "notes": "",
+    "image": "images/casa.webp",
+    "lead": "Self-supervised temporal action alignment across views and speeds using attention and 4D skeletal augmentations.",
+    "summary": "We propose a skeletal self-supervised learning approach using temporal sequence alignment as a pretext task. CASA combines spatial-temporal self- and cross-attention with contrastive regression over 4D skeletal augmentations, enabling real-time phase classification and alignment invariant to camera viewpoint and background.",
+    "links": {
+      "Project": "projects/casa/index.html",
+      "Paper": "https://arxiv.org/abs/2204.12223",
+      "Video": "https://youtu.be/7-ATWx7BOo0",
+      "Code": "https://github.com/taeinkwon/casa"
+    }
+  },
+  {
+    "id": "h2o",
+    "title": "H2O: Two Hands Manipulating Objects for First Person Interaction Recognition",
+    "selected": true,
+    "year": 2021,
+    "venue": "ICCV",
+    "distinction": "",
+    "authors": "<strong>Taein Kwon</strong>, <a href=\"https://btekin.github.io/\">Bugra Tekin</a>, <a href=\"https://scholar.google.com/citations?user=pGukv5YAAAAJ&amp;hl=en\">Jan Stühmer</a>, <a href=\"https://scholar.google.com/citations?user=1WYrlLkAAAAJ&amp;hl=en\">Federica Bogo</a>, <a href=\"https://people.inf.ethz.ch/pomarc/\">Marc Pollefeys</a>",
+    "notes": "",
+    "image": "images/h2o.webp",
+    "lead": "The first markerless 3D benchmark for bimanual hand-object manipulation in egocentric views, widely adopted across 3D hand-object pose estimation, action recognition, and dexterous robot manipulation.",
+    "summary": "H2O introduces the first unified markerless 3D dataset and benchmark for egocentric bimanual hand-object interaction (571K synchronized multi-view RGB-D frames with 3D left/right hand poses, 6D object poses, camera poses, object meshes, scene point clouds, and action labels) alongside a topology-aware graph convolutional network. It has become a standard benchmark across egocentric 3D vision and bimanual dexterous robot manipulation and retargeting.",
+    "links": {
+      "Project": "projects/h2o/index.html",
+      "Paper": "https://arxiv.org/abs/2104.11181",
+      "Video": "https://www.youtube.com/watch?v=ZGobBcsxmYQ"
+    }
+  },
+  {
+    "id": "fridge",
+    "title": "Smart Refrigerator for Healthcare Using Food Image Classification",
+    "selected": false,
+    "year": 2016,
+    "venue": "ACM BCB",
+    "distinction": "",
+    "authors": "<strong>Taein Kwon</strong>, <a href=\"https://scholar.google.co.kr/citations?user=u--k3DcAAAAJ&amp;hl=en\">Eunjeong Park</a>, <a href=\"https://scholar.google.com/citations?user=Dkui5LsAAAAJ&amp;hl=en\">Hyukjae Chang</a>",
+    "notes": "",
+    "image": "images/picfridge.webp",
+    "lead": "A sensor-equipped food container using image classification to recognize stored food items and track intake.",
+    "summary": "We propose a sensor-equipped container, Smart Refrigerator, that classifies stored foods and monitors status changes over time to support automated dietary tracking.",
+    "links": {
+      "Paper": "https://dl.acm.org/doi/10.1145/2975167.2985644"
+    },
+    "doi": "10.1145/2975167.2985644"
+  }
+]

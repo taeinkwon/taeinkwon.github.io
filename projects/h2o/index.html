@@ -1,367 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-   <meta charset="utf-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-   <meta name="description" content="Our dataset, called H2O (2 Hands and Objects), provides synchronized multi-view RGB-D images,
-                    interaction labels, object
-                    classes, ground-truth 3D poses for left & right hands, 6D object poses, ground-truth camera poses,
-                    object meshes and
-                    scene point clouds.">
-   <meta name="keywords"
-      content="hand pose; action recognition; skeleton-based action recognition; object pose; 3D scene; deep learning; 3D vision; computer vision;">
-   <meta name="author" content="Taein Kwon">
-   <title>[ICCV 2021] H2O: Two Hands Manipulating Objects for First Person Interaction Recognition</title>
-
-
-
-   <!-- Bootstrap core CSS -->
-   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-   <!-- Custom styles for this template -->
-   <link href="css/scrolling-nav.css" rel="stylesheet">
-   <!-- nice figures  -->
-   <!--<link rel="stylesheet" href="css/font-awesome.css">-->
-   <!--<link rel="icon" type="image/png" href="images/favicon.png">-->
-
-   <!-- Google tag (gtag.js) -->
-   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FKCZFTHTJN"></script>
-   <script>
-   window.dataLayer = window.dataLayer || [];
-   function gtag(){dataLayer.push(arguments);}
-   gtag('js', new Date());
-
-   gtag('config', 'G-FKCZFTHTJN');
-   </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H2O: Two Hands Manipulating Objects for First Person Interaction Recognition</title>
+  <meta name="description" content="The first markerless 3D benchmark for bimanual hand-object manipulation in egocentric views, widely adopted across 3D hand-object pose estimation, action recognition, and dexterous robot manipulation.">
+  <meta name="author" content="Taein Kwon">
+  <link rel="canonical" href="https://taeinkwon.com/projects/h2o/">
+  <meta property="og:title" content="H2O: Two Hands Manipulating Objects for First Person Interaction Recognition">
+  <meta property="og:description" content="The first markerless 3D benchmark for bimanual hand-object manipulation in egocentric views, widely adopted across 3D hand-object pose estimation, action recognition, and dexterous robot manipulation.">
+  <meta property="og:url" content="https://taeinkwon.com/projects/h2o/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://taeinkwon.com/projects/h2o/images/teaser.webp">
+  <link rel="icon" href="../../images/favicon.png">
+  <link rel="stylesheet" href="../../stylesheet.css">
+  <script src="../../site.js" defer></script>
+  <meta name="citation_title" content="H2O: Two Hands Manipulating Objects for First Person Interaction Recognition">
+  <meta name="citation_author" content="Taein Kwon">
+  <meta name="citation_author" content="Bugra Tekin">
+  <meta name="citation_author" content="Jan Stühmer">
+  <meta name="citation_author" content="Federica Bogo">
+  <meta name="citation_author" content="Marc Pollefeys">
+  <meta name="citation_publication_date" content="2021">
+  <meta name="citation_conference_title" content="ICCV">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://taeinkwon.com/projects/h2o/#article",
+  "url": "https://taeinkwon.com/projects/h2o/",
+  "headline": "H2O: Two Hands Manipulating Objects for First Person Interaction Recognition",
+  "name": "H2O: Two Hands Manipulating Objects for First Person Interaction Recognition",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Taein Kwon",
+      "@id": "https://taeinkwon.com/#taein-kwon"
+    },
+    {
+      "@type": "Person",
+      "name": "Bugra Tekin"
+    },
+    {
+      "@type": "Person",
+      "name": "Jan Stühmer"
+    },
+    {
+      "@type": "Person",
+      "name": "Federica Bogo"
+    },
+    {
+      "@type": "Person",
+      "name": "Marc Pollefeys"
+    }
+  ],
+  "description": "The first markerless 3D benchmark for bimanual hand-object manipulation in egocentric views, widely adopted across 3D hand-object pose estimation, action recognition, and dexterous robot manipulation.",
+  "image": "https://taeinkwon.com/projects/h2o/images/teaser.webp",
+  "datePublished": "2021",
+  "sameAs": "https://arxiv.org/abs/2104.11181",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "ICCV 2021 proceedings"
+  }
+}
+  </script>
 </head>
-
 <body id="page-top">
-   <!-- Navigation -->
-   <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
-      <div class="container">
-         <a class="navbar-brand js-scroll-trigger" href="#page-top">H2O</a>
-         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
-            aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-         </button>
-         <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#about">About</a>
-               </li>
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#video">Video</a>
-               </li>
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#downloads">Downloads</a>
-               </li>
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#citation">Citation</a>
-               </li>
-               <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger" href="#team">Team</a>
-               </li>
-            </ul>
-         </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav aria-label="Main">
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#news">News</a>
+      <a href="../../index.html#research">Research</a>
+      <a href="../../publications/index.html">Publications</a>
+      <a href="../../index.html#mentoring">Mentoring</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="project">
+      <header id="about">
+        <p class="venue">H2O · ICCV 2021</p>
+        <h1>H2O: Two Hands Manipulating Objects for First Person Interaction Recognition</h1>
+        <p><strong><a href="../../index.html">Taein Kwon</a></strong>, <a href="https://btekin.github.io/">Bugra Tekin</a>, <a href="https://scholar.google.com/citations?user=pGukv5YAAAAJ&amp;hl=en">Jan Stühmer</a>, <a href="https://scholar.google.com/citations?user=1WYrlLkAAAAJ&amp;hl=en">Federica Bogo</a>, <a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a></p>
+        <p class="affiliation">ETH Zurich and Microsoft</p>
+        <div class="resources" id="downloads"><a href="https://arxiv.org/abs/2104.11181">Paper</a> <a href="https://github.com/taeinkwon/h2odataset">GitHub</a> <a href="https://h2odataset.ethz.ch/">Dataset</a> <a href="https://www.research-collection.ethz.ch/handle/20.500.11850/685070">Dataset mirror</a> <a href="https://codalab.lisn.upsaclay.fr/competitions/4822">Hand challenge</a> <a href="https://codalab.lisn.upsaclay.fr/competitions/4820">Action challenge</a> <a href="#video">Videos</a> <a href="#citation">BibTeX</a></div>
+        <p class="project-lead">The first markerless 3D benchmark for bimanual hand-object manipulation in egocentric views, widely adopted across 3D hand-object pose estimation, action recognition, and dexterous robot manipulation.</p>
+      </header>
+      <figure><a href="images/teaser.webp"><img src="images/teaser.webp" alt="Multiple views of two hands manipulating an object, with 3D pose annotations"></a></figure>
+      <h2>Abstract</h2>
+      <p>We present, for the first time, a comprehensive framework for egocentric interaction recognition using markerless 3D annotations of two hands manipulating objects. To this end, we propose a method to create a unified dataset for egocentric 3D interaction recognition. Our method produces annotations of the 3D pose of two hands and the 6D pose of the manipulated objects, along with their interaction labels for each frame. Our dataset, called H2O (2 Hands and Objects), provides synchronized multi-view RGB-D images, interaction labels, object classes, ground-truth 3D poses for left &amp; right hands, 6D object poses, ground-truth camera poses, object meshes and scene point clouds. To the best of our knowledge, this is the first benchmark that enables the study of first-person actions with the use of the pose of both left and right hands manipulating objects and presents an unprecedented level of detail for egocentric 3D interaction recognition. We further propose the first method to predict interaction classes by estimating the 3D pose of two hands and the 6D pose of the manipulated objects, jointly from RGB images. Our method models both inter- and intra-dependencies between both hands and objects by learning the topology of a graph convolutional network that predicts interactions. We show that our method facilitated by this dataset establishes a strong baseline for joint hand-object pose estimation and achieves state-of-the-art accuracy for first person interaction recognition.</p>
+      <h2>Examples</h2>
+      <figure><video controls muted playsinline loop preload="none" poster="../../images/h2o-still.webp" aria-label="Hand and object poses over time" src="../../images/h2o.mp4"></video><figcaption>Hand and object poses over time</figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="images/teaser_1-still.webp" aria-label="H2O interaction sequence 1" src="images/teaser_1.mp4"></video><figcaption>H2O interaction sequence 1</figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="images/teaser_2-still.webp" aria-label="H2O interaction sequence 2" src="images/teaser_2.mp4"></video><figcaption>H2O interaction sequence 2</figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="images/teaser_3-still.webp" aria-label="H2O interaction sequence 3" src="images/teaser_3.mp4"></video><figcaption>H2O interaction sequence 3</figcaption></figure>
+      <h2>Data collection</h2>
+      <figure><a href="images/pipeline.webp"><img src="images/pipeline.webp" alt="Camera calibration, hand pose estimation and object tracking"></a><figcaption>(a) We calibrate cameras using IR sphere markers and PnP, (b) create object meshes using BADSLAM on RGB-D captures, and (c) estimate object poses using DenseFusion on RGB-D images and mask images from Mask R-CNN. We then select the pose with the highest confidence among five cameras. (d) Consequently, we detect hand joints with OpenPose and optimize hand shape. (e) We finally detect and smooth temporally inaccurate poses.</figcaption></figure>
+      <h2>ECCV 2022 workshop</h2>
+      <p><a href="https://sites.google.com/view/egocentric-hand-body-activity">Human Body, Hands, and Activities from Egocentric and Multi-view Cameras @ ECCV 2022</a></p>
+      <h2 id="video">Videos</h2>
+      <div class="resources"><a href="https://www.youtube.com/watch?v=ZGobBcsxmYQ">Presentation on YouTube ↗</a></div>
+      <h2 id="citation">Citation</h2>
+      <pre><code>@InProceedings{Kwon_2021_ICCV,
+  author = {Kwon, Taein and Tekin, Bugra and St\&quot;uhmer, Jan and Bogo, Federica and Pollefeys, Marc},
+  title = {H2O: Two Hands Manipulating Objects for First Person Interaction Recognition},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  month = {October},
+  year = {2021},
+  pages = {10138-10148}
+}</code></pre>
+      <h2 id="team">Team</h2>
+      <div class="team">
+        <figure><img loading="lazy" src="images/teams/taein.webp" alt=""><figcaption>Taein Kwon</figcaption></figure>
+        <figure><img loading="lazy" src="images/teams/bugra.webp" alt=""><figcaption>Bugra Tekin</figcaption></figure>
+        <figure><img loading="lazy" src="images/teams/jan.webp" alt=""><figcaption>Jan Stühmer</figcaption></figure>
+        <figure><img loading="lazy" src="images/teams/federica.webp" alt=""><figcaption>Federica Bogo</figcaption></figure>
+        <figure><img loading="lazy" src="images/teams/marc.webp" alt=""><figcaption>Marc Pollefeys</figcaption></figure>
       </div>
-   </nav>
-
-
-   <header class="bg-light text-black">
-      <div class="container text-center">
-         <!--<h1>H2O </h1>-->
-         <h2>H2O: Two Hands Manipulating Objects for First Person Interaction Recognition</h2><br>
-         <!--<p class="lead"><i>LEMO is a method to learn motion priors ...</i></p> -->
-         <div id="content">
-            <div id="content-inner">
-
-               <div class="section head">
-
-                  <div class="authors">
-                     <h5>
-                        <a href="https://www.taeinkwon.com">Taein
-                           Kwon</a><sup>1</sup>&nbsp;
-                        <a href="https://btekin.github.io/">Bugra Tekin</a><sup>2</sup>&nbsp;
-                        <a href="https://scholar.google.com/citations?user=pGukv5YAAAAJ&hl=en">Jan
-                           Stuhmer</a><sup>2</sup>&nbsp;
-                        <a href="https://scholar.google.com/citations?user=1WYrlLkAAAAJ&hl=en">Federica
-                           Bogo</a><sup>2</sup>&nbsp;
-                        <a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a><sup>1,2</sup>&nbsp;
-
-                        <h5>
-                  </div>
-
-                  <div class="affiliations">
-                     <h5>
-                        <sup>1</sup><a href="https://inf.ethz.ch/">ETH
-                           Zurich</a>&nbsp;
-                        <sup>2</sup><a
-                           href="https://www.microsoft.com/en-us/research/lab/mixed-reality-ai-zurich/">Microsoft<br></a>
-                        <h5>
-                  </div>
-
-                  <div class="venue">
-                     <h5>International Conference on Computer Vision (<a href="http://iccv2021.thecvf.com/"
-                           target="_blank">ICCV</a>) 2021<h5>
-                  </div>
-
-                  <div class="downloads">
-                     <br>
-                     <h3>
-                        <a class="publink" href="https://arxiv.org/abs/2104.11181" target="_blank"
-                           style="text-decoration: none"> Paper <i class="fa fa-print"></i></a> &nbsp;&nbsp;
-                        <a class="publink" href="https://github.com/taeinkwon/h2odataset" target="_blank"
-                           style="text-decoration: none"> Github <i class="fa fa-github"></i></a>
-                        &nbsp;&nbsp;
-                        <a class="publink" href="https://h2odataset.ethz.ch/" target="_blank"
-                           style="text-decoration: none"> Dataset <i class="fa fa-database"></i></a>&nbsp;&nbsp;
-                        <a class="publink" href="https://codalab.lisn.upsaclay.fr/competitions/4822" target="_blank"
-                           style="text-decoration: none"> Challenge-hand <i class="fa fa-bolt"></i></a>&nbsp;&nbsp;
-                        <a class="publink" href="https://codalab.lisn.upsaclay.fr/competitions/4820" target="_blank"
-                           style="text-decoration: none"> Challenge-action <i class="fa fa-bolt"></i></a>
-                        <h3>
-                  </div>
-
-               </div>
-
-
-               <!-- <br> -->
-
-
-            </div>
-   </header>
-
-
-   <section id="about" class="about-section">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <p class="lead text-justify">
-                  <!-- where linear blend skinning (LBS) functions are usually applied to drive the deformation of a human body from a canonical space to a posed space.  -->
-               </p>
-               <br> <br>
-               <div class="img-wide text-center">
-                  <!-- <p><img class="img-fluid" alt="teaser" src="https://via.placeholder.com/1500x600"></p> -->
-                  <p><img class="img-fluid" alt="teaser" src="images/teaser.png"></p>
- 
-                  <img class="img-fluid" alt="teaser" src="images/teaser_1.gif">
-                  <img class="img-fluid" alt="teaser" src="images/teaser_2.gif">
-                  <img class="img-fluid" alt="teaser" src="images/teaser_3.gif">
-                  
-               </div>
-               <br><br>
-               <h2>Abstract</h2>
-               <p class="lead text-justify">
-                  We present, for the first time, a comprehensive framework for egocentric interaction recognition using
-                  markerless 3D
-                  annotations of two hands manipulating objects. To this end, we propose a method to create a unified
-                  dataset for
-                  egocentric 3D interaction recognition. Our method produces annotations of the 3D pose of two hands and
-                  the 6D pose of
-                  the manipulated objects, along with their interaction labels for each frame. Our dataset, called H2O
-                  (2 Hands and
-                  Objects), provides synchronized multi-view RGB-D images, interaction labels, object classes,
-                  ground-truth 3D poses for
-                  left & right hands, 6D object poses, ground-truth camera poses, object meshes and scene point clouds.
-                  To the best of our
-                  knowledge, this is the first benchmark that enables the study of first-person actions with the use of
-                  the pose of both
-                  left and right hands manipulating objects and presents an unprecedented level of detail for egocentric
-                  3D interaction
-                  recognition. We further propose the first method to predict interaction classes by estimating the 3D
-                  pose of two hands
-                  and the 6D pose of the manipulated objects, jointly from RGB images. Our method models both inter- and
-                  intra-dependencies between both hands and objects by learning the topology of a graph convolutional
-                  network that
-                  predicts interactions. We show that our method facilitated by this dataset establishes a strong
-                  baseline for joint
-                  hand-object pose estimation and achieves state-of-the-art accuracy for first person interaction
-                  recognition.
-               </p>
-
-               <br> <br>
-               <h2>Pipeline Overview</h2>
-               <div class="text-center">
-                  <p><img class="img-fluid" alt="method overview" src="images/pipeline.png"></p>
-               </div>
-               <p class="lead text-justify">
-                  (a) We calibrate cameras using IR sphere markers and PnP, (b) create object meshes using BADSLAM
-                  on RGB-D
-                  captures, and (c) estimate object poses using DenseFusion on RGB-D images and mask images from Mask
-                  R-CNN. We
-                  then select the pose with the highest confidence among five cameras. (d) Consequently, we detect hand
-                  joints with OpenPose
-                  and optimize hand shape. (e) We finally detect and smooth temporally inaccurate poses.
-               </p>
-
-               <p class="lead text-justify">
-
-            </div>
-         </div>
-      </div>
-   </section>
-
-   <section id="video" class="">
-
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-
-               <h2 class="section-title-tc">Video</h2>
-               <div class="embed-responsive embed-responsive-16by9">
-
-                  <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/ZGobBcsxmYQ" title="H2O"
-                     frameborder="0"
-                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                     allowfullscreen></iframe>
-               </div>
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-   <section id="downloads" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2>Downloads</h2> <br>
-               <h2 class="img-wide text-center">
-                  <a class="publink" href="https://arxiv.org/abs/2104.11181" target="_blank"
-                     style="text-decoration: none"> Paper <i class="fa fa-print"></i></a> &nbsp;&nbsp;
-                  <a class="publink" href="https://github.com/taeinkwon/h2odataset" target="_blank"
-                     style="text-decoration: none"> Github <i class="fa fa-github"></i></a>
-                  &nbsp;&nbsp;
-                  <a class="publink" href="https://h2odataset.ethz.ch/" target="_blank" style="text-decoration: none">
-                     Dataset <i class="fa fa-database"></i></a>&nbsp;&nbsp;
-                  <a class="publink" href="https://www.research-collection.ethz.ch/handle/20.500.11850/685070" target="_blank" style="text-decoration: none">
-                     Dataset (alternative site) <i class="fa fa-database"></i></a>&nbsp;&nbsp;   
-                  <a class="publink" href="https://codalab.lisn.upsaclay.fr/competitions/4822" target="_blank"
-                     style="text-decoration: none"> Challenge-hand <i class="fa fa-bolt"></i></a>&nbsp;&nbsp;
-                  <a class="publink" href="https://codalab.lisn.upsaclay.fr/competitions/4820" target="_blank"
-                     style="text-decoration: none"> Challenge-action <i class="fa fa-bolt"></i></a>
-               </h2>
-            </div>
-         </div>
-      </div>
-   </section>
-
-   <section id="downloads" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2>Workshop</h2> <br>
-               <h2 class="img-wide text-center">
-                  <a class="publink" target="_blank"
-                     href="https://sites.google.com/view/egocentric-hand-body-activity">Human Body, Hands, and
-                     Activities from Egocentric and Multi-view Cameras @ ECCV 2022 </a>
-                  <h4>Result submission & Extended abstract deadline: Oct. 8th, 2022<br>
-                  </h4>
-                  Participants are encouraged to submit 2-4 pages extended abstract to our ECCV workshop. <br>
-                  
-                  The total prize value will be up to <b> 4000 CHF (4000 USD)</b> for our two challenges. We will select the <b> Top 3</b> in the leaderboard with the valid submission (with extended abstract) for each challenge. 
-               </h2>
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-   <section id="citation" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2 class="section-title-tc">Citation</h2>
-               <br>
-               <a class="publink" target="_blank" href=""><b>
-                     H2O: Two Hands Manipulating Objects for First Person Interaction Recognition</b><br></a>
-               Taein Kwon, Bugra Tekin, Jan Stuhmer, Federica Bogo, Marc Pollefeys<br>
-               Proceedings of the IEEE/CVF International Conference on Computer Vision, 2021
-               <br><br>
-               <pre style="display: block; background-color: #f5f5f5; border: 1px solid #ccc; border-radius: 4px">
-@InProceedings{Kwon_2021_ICCV,
-author = {Kwon, Taein and Tekin, Bugra and St\"uhmer, Jan and Bogo, Federica and Pollefeys, Marc},
-title = {H2O: Two Hands Manipulating Objects for First Person Interaction Recognition},
-booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
-month = {October},
-year = {2021},
-pages = {10138-10148}
-}</pre>
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-
-
-   <section id="team" class="team-section">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2 class="section-title-tc">Team</h2>
-               <div class="text-center">
-                  <table>
-                     <tr>
-                        <th> <img src="images/teams/taein.jpg" width="175" height="175" border="0"> </th>
-                        <th> <img src="images/teams/bugra.png" width="175" height="175" border="0"> </th>
-                        <th> <img src="images/teams/jan.jpeg" width="175" height="175" border="0"> </th>
-                        <th> <img src="images/teams/federica.jpeg" width="175" height="175" border="0"> </th>
-                        <th> <img src="images/teams/marc.jpeg" width="175" height="175" border="0"> </th>
-                     </tr>
-
-                     <tr>
-                        <td> Taein Kwon </td>
-                        <td> Bugra Tekin </td>
-                        <td> Jan Stuhmer </td>
-                        <td> Federica Bogo </td>
-                        <td> Marc Pollefeys </td>
-                  </table>
-
-               </div>
-            </div>
-         </div>
-      </div>
-   </section>
-
-   <section id="contact" class="">
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-10 mx-auto">
-               <h2>Contact</h2>
-               <br>For questions, please contact Taein Kwon:<br><a
-                  href="mailto:taein.kwon@inf.ethz.ch">taein.kwon@inf.ethz.ch</a>
-            </div>
-         </div>
-      </div>
-   </section>
-
-
-
-
-
-
-
-
-
-   <!-- Footer -->
-   <footer class="py-5 bg-dark">
-      <div class="container">
-         <p class="m-0 text-center text-white">Copyright &copy; ETH Zurich 2022</p>
-         <p style="text-align:right;font-size:small;" class="text-white">
-            template from <a href="https://markomih.github.io/">Marko Mihajlovic</a> and <a
-               href="https://sanweiliti.github.io/LEMO/LEMO.html">Siwei Zhang</a>
-         </p>
-      </div>
-      <!-- /.container -->
-   </footer>
-   <!-- Bootstrap core JavaScript -->
-   <script src="vendor/jquery/jquery.min.js"></script>
-   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-   <!-- Plugin JavaScript -->
-   <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-   <!-- Custom JavaScript for this theme -->
-   <script src="js/scrolling-nav.js"></script>
+      <h2 id="contact">Contact</h2>
+      <p><a href="mailto:taeinkwon90@gmail.com">Taein Kwon</a></p>
+    </article>
+  </main>
+  <footer>
+    <div><a href="../../index.html#about">Taein Kwon</a><a href="#page-top">Back to top ↑</a></div>
+    <small>© ETH Zurich 2022 · Original template by <a href="https://markomih.github.io/">Marko Mihajlovic</a> and <a href="https://sanweiliti.github.io/LEMO/LEMO.html">Siwei Zhang</a>.</small>
+  </footer>
 </body>
-
 </html>
