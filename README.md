@@ -26,4 +26,4 @@ Copying over old folders leaves unused media in the deployment. Existing Git his
 
 ## Credits
 
-The original personal site was based on https://jonbarron.info/. Project template credits and licenses are retained in the project folders. Lato is supplied under the SIL Open Font License. See fonts/ for notices. Research figures and videos belong to their respective authors.
+Project template credits and licenses are retained in the project folders. Lato is supplied under the SIL Open Font License. See fonts/ for notices. Research figures and videos belong to their respective authors.
