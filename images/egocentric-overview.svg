@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Exocentric vs. Egocentric Vision and Multimodal HMD Sensing</title>
+  <desc id="svg-desc">Conceptual comparison of exocentric third-person vision and egocentric first-person vision, together with the complementary strengths of RGB video, 3D hand-body skeletons, eye gaze, and wearable contact/IMU sensing.</desc>
+  <defs>
+    <style>
+      text { font-family: Lato, Helvetica, Arial, sans-serif; fill: #1d242a; }
+      .sec-head { font-size: 13px; font-weight: 700; fill: #225885; letter-spacing: 0.04em; text-transform: uppercase; }
+      .sec-head-muted { font-size: 13px; font-weight: 700; fill: #606a73; letter-spacing: 0.04em; text-transform: uppercase; }
+      .card-title { font-size: 14.5px; font-weight: 700; fill: #1d242a; }
+      .card-sub { font-size: 12.5px; fill: #303942; }
+      .card-note { font-size: 11.5px; fill: #606a73; }
+      .tag-pro { font-size: 11.5px; font-weight: 700; fill: #225885; }
+      .tag-lim { font-size: 11.5px; fill: #a62626; }
+      .panel-muted { fill: #f9fafb; stroke: #dce1e4; stroke-width: 1.1; rx: 8; }
+      .panel-blue { fill: #f5f9fc; stroke: #225885; stroke-width: 1.4; rx: 8; }
+      .card { fill: #ffffff; stroke: #cfd7de; stroke-width: 1.15; rx: 6; }
+      .fov-exo { fill: #e6ebef; fill-opacity: 0.6; stroke: #8a949e; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .fov-ego { fill: #d8e8f5; fill-opacity: 0.65; stroke: #225885; stroke-width: 1.3; }
+      .gaze-ray { stroke: #a62626; stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .arrow { stroke: #225885; stroke-width: 1.5; fill: none; }
+    </style>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#225885"/>
+    </marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a62626"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT: Exocentric (Third-Person) -->
+  <rect class="panel-muted" x="14" y="16" width="234" height="356"/>
+  <text class="sec-head-muted" x="131" y="42" text-anchor="middle">Exocentric (3rd-Person)</text>
+
+  <!-- Exocentric visual schematic -->
+  <rect class="card" x="28" y="56" width="206" height="134"/>
+  <!-- External camera icon top-left -->
+  <rect x="40" y="72" width="22" height="15" rx="2" fill="#606a73"/>
+  <polygon points="62,76 70,71 70,88 62,83" fill="#606a73"/>
+  <!-- FOV cone toward actor and table -->
+  <polygon class="fov-exo" points="70,79 216,68 216,174"/>
+  <!-- Actor silhouette from outside -->
+  <circle cx="148" cy="112" r="11" fill="#606a73"/>
+  <path d="M 132 162 C 132 136, 164 136, 164 162 Z" fill="#606a73"/>
+  <!-- Table & distant small object occluded by body/arms -->
+  <rect x="166" y="148" width="48" height="6" rx="2" fill="#8a949e"/>
+  <rect x="182" y="136" width="14" height="12" rx="2" fill="#a62626"/>
+  <path d="M 156 138 L 181 142" stroke="#606a73" stroke-width="4" stroke-linecap="round"/>
+  <text class="card-note" x="131" y="182" text-anchor="middle">External observer framing</text>
+
+  <!-- Exocentric traits -->
+  <text class="card-title" x="30" y="216">Decoupled Observer</text>
+  <text class="card-sub" x="30" y="238">• Fixed or curated camera pose</text>
+  <text class="card-sub" x="30" y="258">• Global scene &amp; full-body view</text>
+  <text class="card-sub" x="30" y="278">• Fine finger contacts distant</text>
+  <text class="card-sub" x="30" y="296">  or occluded by the actor's body</text>
+  <text class="card-sub" x="30" y="318">• Camera motion independent</text>
+  <text class="card-sub" x="30" y="336">  of actor attention or intent</text>
+
+  <!-- CENTER: Egocentric (First-Person) -->
+  <rect class="panel-blue" x="266" y="16" width="286" height="356"/>
+  <text class="sec-head" x="409" y="42" text-anchor="middle">Egocentric (1st-Person / HMD)</text>
+
+  <!-- Egocentric visual schematic -->
+  <rect class="card" x="282" y="56" width="254" height="134"/>
+  <!-- Wearer head + HMD/glasses top-left -->
+  <circle cx="316" cy="96" r="17" fill="#dce6ee" stroke="#225885" stroke-width="1.4"/>
+  <!-- Smart glasses / HMD visor -->
+  <rect x="325" y="89" width="13" height="9" rx="2" fill="#225885"/>
+  <!-- First-person FOV cone looking down at hands & object -->
+  <polygon class="fov-ego" points="338,94 522,74 522,176"/>
+  <!-- Gaze ray directly to target contact point -->
+  <line class="gaze-ray" x1="338" y1="95" x2="452" y2="136" marker-end="url(#ah-red)"/>
+  <text class="tag-lim" x="404" y="107">Eye gaze (intent)</text>
+  <!-- Close-up bimanual hands + manipulated object -->
+  <rect x="444" y="126" width="28" height="24" rx="4" fill="#ffffff" stroke="#225885" stroke-width="1.6"/>
+  <!-- Left & right hand representations grasping object -->
+  <path d="M 416 154 C 424 138, 436 136, 445 138" stroke="#225885" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M 498 154 C 490 138, 480 136, 471 138" stroke="#225885" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <circle cx="445" cy="138" r="3" fill="#a62626"/>
+  <circle cx="471" cy="138" r="3" fill="#a62626"/>
+  <text class="card-note" x="409" y="182" text-anchor="middle">Head-mounted SLAM, hands &amp; gaze</text>
+
+  <!-- Egocentric traits -->
+  <text class="card-title" x="284" y="216">Embodied Actor Perspective</text>
+  <text class="card-sub" x="284" y="238">• Camera moves with head &amp; attention</text>
+  <text class="card-sub" x="284" y="258">• Close-up bimanual manipulation</text>
+  <text class="card-sub" x="284" y="278">• Direct visual correspondence with</text>
+  <text class="card-sub" x="284" y="296">  wearable AR/VR &amp; robot viewpoints</text>
+  <text class="tag-lim" x="284" y="320">Core challenges: motion blur, clutter,</text>
+  <text class="tag-lim" x="284" y="338">self-occlusion &amp; 2D-3D force ambiguity</text>
+
+  <!-- Arrow from Center to Right -->
+  <path class="arrow" d="M 552 194 L 574 194" marker-end="url(#ah-blue)"/>
+
+  <!-- RIGHT: Complementary Egocentric Modalities -->
+  <rect class="panel-muted" x="578" y="16" width="328" height="356"/>
+  <text class="sec-head" x="742" y="42" text-anchor="middle">Complementary Modalities</text>
+
+  <!-- Modality 1: RGB -->
+  <rect class="card" x="594" y="56" width="296" height="68"/>
+  <text class="card-title" x="608" y="77">Egocentric RGB Video</text>
+  <text class="tag-pro" x="608" y="96">+ Rich object appearance, texture &amp; state</text>
+  <text class="card-note" x="608" y="113">Sensitive to motion blur, lighting &amp; occlusion</text>
+
+  <!-- Modality 2: 3D Skeleton / Pose -->
+  <rect class="card" x="594" y="134" width="296" height="68"/>
+  <text class="card-title" x="608" y="155">3D Hand-Body Skeleton &amp; 6D Pose</text>
+  <text class="tag-pro" x="608" y="174">+ Robust to background clutter &amp; camera angle</text>
+  <text class="card-note" x="608" y="191">Lacks visual texture &amp; unseen contact force</text>
+
+  <!-- Modality 3: Eye Gaze & Audio -->
+  <rect class="card" x="594" y="212" width="296" height="68"/>
+  <text class="card-title" x="608" y="233">Eye Gaze &amp; Conversational Audio</text>
+  <text class="tag-pro" x="608" y="252">+ Early pre-contact intent &amp; social grounding</text>
+  <text class="card-note" x="608" y="269">Ambiguous without ongoing visual task context</text>
+
+  <!-- Modality 4: Contact Pressure & IMU -->
+  <rect class="card" x="594" y="290" width="296" height="68"/>
+  <text class="card-title" x="608" y="311">Contact Pressure &amp; Wearable IMU</text>
+  <text class="tag-pro" x="608" y="330">+ Captures physical grip force &amp; microgestures</text>
+  <text class="card-note" x="608" y="347">Supervises sensor-to-vision knowledge transfer</text>
+</svg>

@@ -80,7 +80,7 @@ def render_entry(p, home):
     if "issueYear" in p:
         venue = esc(p["venue"]) + " · Accepted " + str(p["year"])
     return f'''        <article class="paper" id="{p['id']}"{mark}>
-          <img loading="lazy" src="{prefix}{esc(p['image'])}" alt="">
+          <img loading="lazy" src="{prefix}{esc(p['image'])}" alt="{esc(p['title'])} ({esc(p['venue'])} {p['year']})">
           <div>
             <{tag}>{title}</{tag}>
             <p class="authors">{p['authors']}</p>

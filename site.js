@@ -19,6 +19,7 @@ if (search) {
   const index = papers.map(paper => normalize(paper.id + ' ' + paper.textContent));
 
   const views = document.querySelector('#views');
+  const pubTitle = document.querySelector('#publications-title');
   const selected = document.querySelector('#selected');
   const all = document.querySelector('#all');
   const filter = document.querySelector('#filter');
@@ -38,6 +39,7 @@ if (search) {
   }
   function showPapers(onlySelected) {
     featured = onlySelected;
+    if (pubTitle) pubTitle.textContent = featured ? 'Selected Publications' : 'All Publications';
     selected.setAttribute('aria-pressed', String(featured));
     all.setAttribute('aria-pressed', String(!featured));
     filter.hidden = featured;
@@ -47,18 +49,13 @@ if (search) {
   if (views) {
     views.hidden = false;
     selected.addEventListener('click', () => showPapers(true));
-    all.addEventListener('click', () => showPapers(false));
-    const nav = document.querySelector('.mast a[data-publications]');
-    if (nav) nav.addEventListener('click', event => {
+    all.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       showPapers(false);
-      document.querySelector('#research').scrollIntoView();
-      all.focus({preventScroll:true});
     });
-    // Make filtered papers visible before the browser follows a news link.
-    const news = document.querySelector('#news');
-    if (news) news.addEventListener('click', event => {
+    // Make filtered papers visible before the browser follows an in-page paper link.
+    document.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       if (papers.some(paper => '#' + paper.id === link.hash && paper.hidden)) showPapers(false);

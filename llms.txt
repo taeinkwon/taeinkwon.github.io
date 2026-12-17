@@ -3,6 +3,7 @@
 > Research Scientist at Meta Reality Labs in Zurich, Switzerland, working on Egocentric Embodied AI: learning from first-person physical interactions and internal human states to build AI for wearable assistants and robotics, with a research career spanning Europe, the US, and Asia. Broader interests include embodied AI, egocentric vision, robotics, physiological sensing, wearable AI, human-AI interaction, multimodal models (VLMs and VLAs), and 3D vision.
 
 - Website: https://taeinkwon.com/
+- Egocentric Vision Overview: https://taeinkwon.com/egocentric-vision/
 - Publications Archive: https://taeinkwon.com/publications/
 - Google Scholar: https://scholar.google.com/citations?user=opM0MYEAAAAJ&hl=en
 - GitHub: https://github.com/taeinkwon
@@ -20,7 +21,8 @@
 ## Academic Service, Awards & Dataset Impact
 
 - Area Chair: CVPR 2027, 3DV 2027
-- Selected Awards: Outstanding Paper Award at Korean AI Conference (2026); Best Poster Award at CVPR Interactive Physical AI Workshop (2026); CVPR Highlights (2025, 2026); ICCV Oral (2025); CVPR EgoVis Distinguished Paper Award (2024); CVPR Oral (2022)
+- Awards & Paper Distinctions: Outstanding Paper Award at Korean AI Conference (2026); Best Poster Award at CVPR Interactive Physical AI Workshop (2026); CVPR Highlight - top 3.57% (2026); ICCV Oral - top 0.6% (2025); CVPR Highlight - top 2.98% (2025); CVPR EgoVis Distinguished Paper Award (2024); CVPR Oral - top 4.2% (2022)
+- Fellowships & Grants: SNSF Postdoc.Mobility Fellowship (PI, 155K USD, 2024); Korean Government Fellowship from NIIED (PI, 150K USD, 2018); Korean Government ODA Funding (PI, 12K USD, 2014); National Research Foundation of Korea Grant (Co-applicant, 1.1M USD, 2025); Swiss National Science Foundation Grant (Project Conceptualization & Proposal Co-author, 2M USD, 2023)
 - Workshop & Challenge Organizer: HoloAssist Challenge Chair at CVPR EgoVis Workshop (2024-2026); Human Body, Hands, and Activities (HBHA) Workshop & H2O Challenge at the European Conference on Computer Vision (ECCV) 2022
 - Public Datasets & Ecosystem Impact:
   - HoloAssist (ICCV 2023): 166-hour multimodal egocentric collaborative manipulation dataset, adopted for training and evaluating Physical AI and embodied reasoning foundation models including Google DeepMind's Gemini Robotics and NVIDIA Cosmos.

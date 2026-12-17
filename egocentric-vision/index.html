@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Egocentric Vision: First-Person Visual Perception, Challenges, and Applications | Taein Kwon</title>
+  <meta name="description" content="A technical overview of egocentric vision (first-person computer vision): differences from third-person vision, core challenges, multimodal HMD sensing, public benchmarks, and applications in AR/VR and robotics.">
+  <meta name="author" content="Taein Kwon">
+  <link rel="canonical" href="https://taeinkwon.com/egocentric-vision/">
+  <meta property="og:title" content="Egocentric Vision: First-Person Visual Perception, Challenges, and Applications">
+  <meta property="og:description" content="What egocentric vision is, why first-person visual perception is challenging, major public datasets, and applications in wearable AI assistants and robotics.">
+  <meta property="og:url" content="https://taeinkwon.com/egocentric-vision/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://taeinkwon.com/images/holoassist.webp">
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="stylesheet" href="../stylesheet.css?v=16">
+  <script src="../site.js?v=16" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://taeinkwon.com/egocentric-vision/#article",
+  "url": "https://taeinkwon.com/egocentric-vision/",
+  "headline": "Egocentric Vision: First-Person Visual Perception, Challenges, and Applications",
+  "name": "Egocentric Vision: First-Person Visual Perception, Challenges, and Applications",
+  "description": "A technical overview of egocentric vision (first-person computer vision): differences from exocentric perception, core challenges in 3D hand-object interaction, modality trade-offs, self-supervised alignment, public benchmarks, and applications in AR/VR assistants and robotics.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://taeinkwon.com/#taein-kwon",
+    "name": "Taein Kwon",
+    "url": "https://taeinkwon.com/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://taeinkwon.com/#taein-kwon",
+    "name": "Taein Kwon"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "en",
+  "image": [
+    "https://taeinkwon.com/images/holoassist.webp",
+    "https://taeinkwon.com/images/h2o.webp"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Egocentric vision"
+    },
+    {
+      "@type": "Thing",
+      "name": "First-person computer vision"
+    },
+    {
+      "@type": "Thing",
+      "name": "3D hand-object interaction"
+    },
+    {
+      "@type": "Thing",
+      "name": "Action recognition"
+    },
+    {
+      "@type": "Thing",
+      "name": "Wearable AI"
+    },
+    {
+      "@type": "Thing",
+      "name": "Robot manipulation"
+    }
+  ]
+}
+  </script>
+</head>
+<body id="page-top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#news">News</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#mentoring">Mentoring</a>
+      <a href="../index.html#awards">Awards</a>
+      <a href="./" aria-current="page">Egocentric Vision</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="primer">
+      <header class="primer-head">
+        <p class="eyebrow">Field Overview · Computer Vision</p>
+        <h1>Egocentric Vision: First-Person Visual Perception, Challenges, and Applications</h1>
+        <p class="byline">By <a href="../index.html#about">Taein Kwon</a></p>
+        <p class="primer-lead"><strong>Egocentric vision</strong> (or <strong>first-person computer vision</strong>) studies visual perception from cameras worn on the human body, most commonly on smart glasses or head-mounted displays (HMDs). Whereas classical third-person (<em>exocentric</em>) vision observes people and scenes from an external camera, an egocentric camera sees the world from the actor's own viewpoint - moving directly with the wearer's head, attention, and hands during physical interaction.</p>
+        <nav class="toc" aria-label="On this page">
+          <a href="#definition">1. What is Egocentric Vision?</a>
+          <a href="#challenges">2. Core Technical Challenges</a>
+          <a href="#applications">3. Applications</a>
+          <a href="#benchmarks">4. Public Benchmarks</a>
+          <a href="#references">References</a>
+        </nav>
+      </header>
+
+      <figure class="hero-grid">
+        <div class="hero-grid-items">
+          <div class="hero-cell">
+            <img src="../images/h2o.webp" alt="Markerless 3D bimanual hand-object manipulation and 6D object pose in the H2O dataset">
+            <span><strong>(a) H2O (<a href="#ref-h2o">Kwon et al., 2021</a>):</strong> Markerless 3D bimanual hand &amp; 6D object pose</span>
+          </div>
+          <div class="hero-cell">
+            <img src="../images/holoassist.webp" alt="Multimodal collaborative manipulation and proactive task guidance in HoloAssist">
+            <span><strong>(b) HoloAssist (<a href="#ref-holoassist">X. Wang et al., 2023</a>):</strong> Multimodal HMD collaborative task guidance</span>
+          </div>
+          <div class="hero-cell">
+            <img src="../images/egopressure.webp" alt="Synchronized 3D hand mesh and high-resolution contact pressure map in EgoPressure">
+            <span><strong>(c) EgoPressure (<a href="#ref-egopressure">Zhao et al., 2025</a>):</strong> 3D hand pose &amp; contact pressure estimation</span>
+          </div>
+          <div class="hero-cell">
+            <img src="../images/egoxtreme.webp" alt="6D object pose tracking on smart glasses under extreme lighting, blur, and smoke in EgoXtreme">
+            <span><strong>(d) EgoXtreme (<a href="#ref-egoxtreme">Yoon et al., 2026</a>):</strong> 6D object pose under blur, glare &amp; smoke</span>
+          </div>
+        </div>
+        <figcaption><strong>Figure 1. First-person visual perception across real-world egocentric datasets.</strong> Representative wearable and multi-sensor benchmarks capturing (a) markerless 3D bimanual hand-object interaction in H2O (<a href="#ref-h2o">Kwon et al., 2021</a>), (b) multimodal collaborative task guidance in HoloAssist (<a href="#ref-holoassist">X. Wang et al., 2023</a>), (c) synchronized 3D hand pose and contact pressure in EgoPressure (<a href="#ref-egopressure">Zhao et al., 2025</a>), and (d) 6D object pose estimation under fast motion and adverse lighting in EgoXtreme (<a href="#ref-egoxtreme">Yoon et al., 2026</a>).</figcaption>
+      </figure>
+
+      <section id="definition">
+        <h2>1. What is Egocentric Vision?</h2>
+        <p>Traditional computer vision benchmarks were largely built around <em>exocentric</em> (third-person) imagery: photographs and videos recorded by stationary cameras or external photographers. While effective for scene classification, internet search, or fixed-camera surveillance, third-person perception decouples the sensor from the person executing the action. Fine finger-object contacts are often distant or occluded by the actor's body, and camera framing is independent of what the actor is attending to.</p>
+        <p>Recent advances in wearable devices and AR/VR head-mounted displays - integrating simultaneous localization and mapping (SLAM) for 3D user localization, real-time 3D hand tracking for natural control, eye tracking, and low-latency passthrough video - have brought egocentric vision to the forefront of computer vision (<a href="#ref-aria">Engel et al., 2023</a>; <a href="#ref-thesis">Kwon, 2024</a>). Viewing the world from a first-person perspective introduces three foundational properties:</p>
+        <ul class="prose-list">
+          <li><strong>Camera motion reflects human attention and intent:</strong> Because the camera is mounted on the head, viewpoint changes are driven by what the wearer looks at and reaches toward, linking visual input directly to human attention, upcoming actions, and cognitive focus (<a href="#ref-epickitchens">Damen et al., 2018</a>; <a href="#ref-ego4d">Grauman et al., 2022</a>).</li>
+          <li><strong>Unobstructed close-up view of bimanual manipulation:</strong> Everyday tasks - cooking, assembling hardware, operating instruments - unfold directly in front of the chest and eyes, making first-person video a natural medium for capturing dexterous two-hand and object interactions at scale (<a href="#ref-100doh">Shan et al., 2020</a>; <a href="#ref-h2o">Kwon et al., 2021</a>).</li>
+          <li><strong>Direct viewpoint correspondence across humans, AR/VR, and robots:</strong> The first-person perspective corresponds both to what a human user sees through smart glasses and to what an embodied robot observes from its onboard head or wrist cameras, creating a shared visual representation for wearable assistance and robot learning (<a href="#ref-thesis">Kwon, 2024</a>).</li>
+        </ul>
+        <p>Connecting third-person and first-person visual domains is itself an active research direction: synchronized multi-view benchmarks such as Ego-Exo4D (<a href="#ref-egoexo4d">Grauman et al., 2024</a>) study skilled human activity across both perspectives, while generative frameworks such as EgoWorld (<a href="#ref-egoworld">Park et al., 2026</a>) synthesize first-person views from third-person RGB video, depth maps, and 3D hand poses.</p>
+      </section>
+
+      <section id="challenges">
+        <h2>2. Why is Egocentric Vision Challenging?</h2>
+        <p>Models trained on curated third-person datasets rarely transfer directly to wearable cameras. First-person perception presents distinct geometric, physical, and temporal bottlenecks.</p>
+
+        <h3>2.1 Rapid Ego-Motion, Background Clutter, and Adverse Visual Conditions</h3>
+        <p>In unscripted daily activities, rapid head rotations induce severe motion blur, abrupt framing shifts, and frequent target exits from the field of view (<a href="#ref-trek150">Dunnhofer et al., 2021</a>). Unlike studio captures, wearable cameras also operate across cluttered indoor backgrounds and unconstrained lighting - ranging from dark rooms and specular glare to smoke or outdoor backlighting. Even with calibrated SLAM streams on research glasses (<a href="#ref-adt">Pan et al., 2023</a>), EgoXtreme (<a href="#ref-egoxtreme">Yoon et al., 2026</a>) shows that state-of-the-art 6D object pose estimators suffer steep accuracy drops when severe motion blur, extreme illumination, and smoke co-occur from an egocentric view.</p>
+
+        <h3>2.2 Severe Self-Occlusion and 2D-to-3D Physical Ambiguity</h3>
+        <p>During dexterous manipulation, the wearer's left and right hands, tools, and articulated object parts continuously occlude one another right at the region of contact (<a href="#ref-assembly101">Sener et al., 2022</a>; <a href="#ref-arctic">Fan et al., 2023</a>). Early 3D egocentric hand benchmarks such as FPHA (<a href="#ref-fpha">Garcia-Hernando et al., 2018</a>) relied on visible magnetic sensors taped to a single hand, altering natural hand appearance. Moving to markerless 3D bimanual manipulation (<a href="#ref-h2o">Kwon et al., 2021</a>) and full-body context (<a href="#ref-assemblyhandsx">Banno et al., 2027</a>) requires jointly reasoning over two interacting hands and 6D object poses under heavy mutual occlusion.</p>
+        <p>More fundamentally, people use diverse grips and trajectories to complete the same task. Grasps that look nearly identical in a 2D egocentric image can differ substantially in 3D geometry, and even similar 3D grasps can produce very different contact pressure distributions (<a href="#ref-egopressure">Zhao et al., 2025</a>). Recovering physically grounded interaction therefore requires resolving 2D-to-3D geometric ambiguity and quantifying uncertainty over unseen contact forces.</p>
+
+        <h3>2.3 Modality Trade-Offs and Sensor-to-Vision Knowledge Transfer</h3>
+        <p>No single wearable sensor captures every aspect of first-person interaction (<a href="#ref-thesis">Kwon, 2024</a>):</p>
+        <ul class="prose-list">
+          <li><strong>RGB video</strong> provides rich appearance and texture cues to identify objects and their surface states, but degrades under motion blur, poor lighting, background clutter, and depth ambiguity.</li>
+          <li><strong>3D hand and body skeletons</strong> are compact and invariant to background clutter and camera viewpoint, yet lack visual texture to distinguish visually different objects with similar shapes (<a href="#ref-casa">Kwon et al., 2022</a>).</li>
+          <li><strong>Eye gaze and audio</strong> offer early pre-contact signals of user intention before the hand reaches an object, as well as conversational grounding during collaboration (<a href="#ref-holoassist">X. Wang et al., 2023</a>).</li>
+          <li><strong>Tactile pressure and wearable IMUs</strong> measure physical grip force and subtle finger microgestures outside the camera's line of sight (<a href="#ref-egopressure">Zhao et al., 2025</a>; <a href="#ref-microgesture">Kwon et al., 2027</a>).</li>
+        </ul>
+        <p>Because everyday consumer glasses cannot require users to wear specialized force mats or multi-camera rigs permanently, an important research direction is <em>sensor-to-vision transfer</em>: pretraining multimodal models with synchronized 3D, inertial, or pressure supervision so they can infer physical interaction cues from everyday wearable sensors at deployment.</p>
+
+        <h3>2.4 Annotation Cost and Long-Horizon Self-Supervised Alignment</h3>
+        <p>While head-mounted cameras make it easy to record hours of untrimmed daily activity, manually annotating 3D hand-object poses and fine-grained frame-level action boundaries is prohibitively expensive and often ambiguous at action transitions (<a href="#ref-thesis">Kwon, 2024</a>). Large-scale vision-language pretraining (<a href="#ref-lavila">Zhao et al., 2023</a>) reduces reliance on manual labels for clip retrieval, while self-supervised temporal sequence alignment (<a href="#ref-tcc">Dwibedi et al., 2019</a>; <a href="#ref-casa">Kwon et al., 2022</a>) and implicit multi-activity clustering (<a href="#ref-masa">Kwon et al., 2026</a>) align action phases across demonstrations executed at different speeds - enabling fine-grained phase recognition and few-shot label transfer with minimal supervision.</p>
+
+        <h3>2.5 Dynamic 3D Scene Memory Across Time</h3>
+        <p>Egocentric tasks unfold inside living 3D spaces where doors open, tools are relocated, and object states evolve over minutes or days. Building persistent spatial memory from a moving wearable camera (<a href="#ref-epicfields">Tschernezki et al., 2023</a>; <a href="#ref-hdepic">Perrett et al., 2025</a>) is challenging when objects move between visits and power constraints preclude active depth sensors. Recent approaches such as PROSE (<a href="#ref-prose">Chen et al., 2026</a>) combine foundation-model 3D scene graphs with vision-language object matching to register egocentric RGB captures across time without depth sensors or task-specific training.</p>
+
+        <div class="fig-pair">
+          <figure>
+            <img loading="lazy" src="../images/casa.webp" alt="Self-supervised temporal sequence alignment using 4D skeletal augmentations in CASA">
+            <figcaption><strong>CASA (<a href="#ref-casa">Kwon et al., 2022</a>):</strong> Self-supervised temporal action alignment across variable speeds using 4D skeletal augmentations.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../images/prose.webp" alt="Training-free temporal registration of egocentric RGB captures using 3D scene graphs in PROSE">
+            <figcaption><strong>PROSE (<a href="#ref-prose">Chen et al., 2026</a>):</strong> Training-free temporal registration of egocentric RGB captures across changing 3D scenes.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="applications">
+        <h2>3. Where is Egocentric Vision Used?</h2>
+
+        <h3>3.1 AR/VR Action Guidance and Proactive Wearable AI Assistants</h3>
+        <p>Unlike screen-based chatbots that wait for explicit user prompts, smart glasses with egocentric vision can observe hands-busy procedural tasks - such as furniture assembly, equipment repair, or cooking - to track task progress, forecast upcoming steps, and detect execution mistakes in real time (<a href="#ref-epictent">Jang et al., 2019</a>; <a href="#ref-assembly101">Sener et al., 2022</a>). HoloAssist (<a href="#ref-holoassist">X. Wang et al., 2023</a>) established a 166-hour multimodal benchmark of two-person collaborative manipulation to study when and how an assistant should intervene without disrupting user autonomy. For wearable input, fusing egocentric hand tracking with lightweight inertial gloves supports reliable, low-effort microgesture control even under partial visual occlusion (<a href="#ref-microgesture">Kwon et al., 2027</a>).</p>
+
+        <h3>3.2 Robot Manipulation, Skill Transfer, and Teleoperation</h3>
+        <p>Because first-person human video shares an onboard viewpoint with robot cameras while scaling far beyond robot teleoperation logs, egocentric datasets increasingly power visual representation learning (<a href="#ref-r3m">Nair et al., 2022</a>), human-to-robot imitation (<a href="#ref-egomimic">Kareer et al., 2025</a>), and Physical AI foundation models. HoloAssist (<a href="#ref-holoassist">X. Wang et al., 2023</a>) has been used to train and evaluate embodied reasoning models such as NVIDIA's Cosmos-Reason1 (<a href="#ref-cosmosreason1">Azzolini et al., 2025</a>), pretrain humanoid policies including NVIDIA's GR00T N1 (<a href="#ref-grootn1">Bjorck et al., 2025</a>), and supply evaluation scenarios in ERQA for Google DeepMind's Gemini Robotics-ER (<a href="#ref-geminirobotics">Gemini Robotics Team, 2025</a>).</p>
+        <p>Transferring manipulation skills from human demonstrations to robots must bridge kinematic and morphological differences between human hands and robot grippers - for instance, by learning high-level 3D latent plans from human play video (<a href="#ref-mimicplay">C. Wang et al., 2023</a>), retargeting portable 3D hand motion capture in point clouds to multi-fingered robot hands (<a href="#ref-dexcap">C. Wang et al., 2024</a>), or aligning human demonstration videos with robot state representations (<a href="#ref-vid2robot">Jain et al., 2024</a>; <a href="#ref-egomimic">Kareer et al., 2025</a>). In human-in-the-loop teleoperation, AHEAD (<a href="#ref-ahead">Kim et al., 2026</a>) uses 3D hand motion, head orientation, and scene context to anticipate which object an operator intends to grasp and where to place it, lowering control effort compared with dwell-based selection.</p>
+
+        <div class="fig-pair">
+          <figure>
+            <img loading="lazy" src="../images/microgesture.webp" alt="Fusing egocentric hand tracking with a lightweight IMU glove for wearable microgesture interaction">
+            <figcaption><strong>Vision-IMU Microgestures (<a href="#ref-microgesture">Kwon et al., 2027</a>):</strong> Low-effort wearable input fusing egocentric hand tracking with inertial sensing.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../images/AHEAD.webp" alt="Anticipatory VR robot teleoperation predicting target grasp object and placement slot from first-person cues in AHEAD">
+            <figcaption><strong>AHEAD (<a href="#ref-ahead">Kim et al., 2026</a>):</strong> Predicting operator grasp and placement intent from first-person 3D hand and head signals during VR teleoperation.</figcaption>
+          </figure>
+        </div>
+
+        <h3>3.3 3D Social Interaction Reconstruction</h3>
+        <p>Head-mounted cameras also capture face-to-face social interactions from a natural conversational viewpoint, supporting tasks such as active speaker localization, mutual gaze estimation (<a href="#ref-ego4d">Grauman et al., 2022</a>), and full 3D human body shape and motion reconstruction of interacting partners in 3D scenes (<a href="#ref-egobody">Zhang et al., 2022</a>) for social AR/VR telepresence and human-aware navigation.</p>
+      </section>
+
+      <section id="benchmarks">
+        <h2>4. Major Egocentric Vision Benchmarks and Datasets</h2>
+        <p>Public benchmarks illustrate the progression of egocentric vision from early sensor-instrumented single-hand captures and large-scale 2D daily-life video to markerless 3D bimanual manipulation, multimodal HMD collaboration, and contact-physics benchmarks. Figures reflect published dataset releases.</p>
+        <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th scope="col">Benchmark</th>
+                <th scope="col">Year</th>
+                <th scope="col">Primary Focus</th>
+                <th scope="col">Key Modalities</th>
+                <th scope="col">Scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#ref-fpha">FPHA</a></td>
+                <td>2018</td>
+                <td>3D single-hand action &amp; pose with magnetic sensors</td>
+                <td>Egocentric RGB-D, magnetic 3D hand joints, 6D object subset</td>
+                <td>105K frames · 45 action categories</td>
+              </tr>
+              <tr>
+                <td><a href="#ref-epickitchens">EPIC-KITCHENS</a></td>
+                <td>2018</td>
+                <td>Unscripted kitchen action recognition, detection &amp; anticipation</td>
+                <td>Head-mounted RGB, audio, verb-noun segments, object boxes</td>
+                <td>55 hrs · 39.6K action segments</td>
+              </tr>
+              <tr>
+                <td><a href="../projects/h2o/">H2O</a></td>
+                <td>2021</td>
+                <td>Markerless 3D bimanual hand-object interaction</td>
+                <td>Synced RGB-D, 3D L/R hand poses, 6D object poses, meshes</td>
+                <td>571K multi-view frames</td>
+              </tr>
+              <tr>
+                <td><a href="#ref-ego4d">Ego4D</a></td>
+                <td>2022</td>
+                <td>Episodic memory, hands, audio-visual &amp; forecasting</td>
+                <td>In-the-wild RGB, audio, 3D scans, gaze/IMU subsets</td>
+                <td>3,670 hrs · 923 participants</td>
+              </tr>
+              <tr>
+                <td><a href="#ref-assembly101">Assembly101</a></td>
+                <td>2022</td>
+                <td>Procedural toy assembly &amp; mistake detection</td>
+                <td>4 egocentric monochrome + 8 exocentric RGB views, 3D hands</td>
+                <td>4,321 videos · 513 hrs</td>
+              </tr>
+              <tr>
+                <td><a href="../index.html#egobody">EgoBody</a></td>
+                <td>2022</td>
+                <td>3D body shape &amp; motion during social interaction</td>
+                <td>HoloLens2 RGB/depth/gaze + multi-Kinect 3D SMPL-X meshes</td>
+                <td>125 sequences · scanned 3D scenes</td>
+              </tr>
+              <tr>
+                <td><a href="#ref-arctic">ARCTIC</a></td>
+                <td>2023</td>
+                <td>Dexterous bimanual manipulation of articulated objects</td>
+                <td>1 egocentric + 8 allocentric views, MANO hands, object articulation</td>
+                <td>2.1M frames · 11 articulated objects</td>
+              </tr>
+              <tr>
+                <td><a href="../index.html#holoassist">HoloAssist</a></td>
+                <td>2023</td>
+                <td>Collaborative manipulation, mistakes &amp; AI intervention</td>
+                <td>HoloLens2 RGB, depth, head/hand pose, gaze, IMU, dialogue</td>
+                <td>166 hrs · 350 participant pairs</td>
+              </tr>
+              <tr>
+                <td><a href="#ref-egoexo4d">Ego-Exo4D</a></td>
+                <td>2024</td>
+                <td>Skilled physical activity across 1st- &amp; 3rd-person views</td>
+                <td>Project Aria multimodal streams + synced exocentric RGB</td>
+                <td>1,286 hrs · 740 participants</td>
+              </tr>
+              <tr>
+                <td><a href="../index.html#egopressure">EgoPressure</a></td>
+                <td>2025</td>
+                <td>Hand-surface contact pressure &amp; 3D pose estimation</td>
+                <td>Egocentric RGB, 3D hand meshes, high-resolution pressure maps</td>
+                <td>21 participants · dense contact maps</td>
+              </tr>
+              <tr>
+                <td><a href="../index.html#egoxtreme">EgoXtreme</a></td>
+                <td>2026</td>
+                <td>6D object pose robustness under adverse conditions</td>
+                <td>Project Aria RGB/SLAM, 6D poses across blur, glare &amp; smoke</td>
+                <td>775.5 mins · 8 lighting regimes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="references" class="refs">
+        <h2>References</h2>
+        <ol>
+          <li id="ref-fpha">G. Garcia-Hernando, S. Yuan, S. Baek, and T.-K. Kim, "<a href="https://arxiv.org/abs/1704.02463">First-Person Hand Action Benchmark with RGB-D Videos and 3D Hand Pose Annotations</a>," <em>CVPR</em>, 2018.</li>
+          <li id="ref-epickitchens">D. Damen, H. Doughty, G. M. Farinella, S. Fidler, A. Furnari, E. Kazakos, D. Moltisanti, J. Munro, T. Perrett, W. Price, and M. Wray, "<a href="https://arxiv.org/abs/1804.02748">Scaling Egocentric Vision: The EPIC-KITCHENS Dataset</a>," <em>ECCV</em>, 2018.</li>
+          <li id="ref-tcc">D. Dwibedi, Y. Aytar, J. Tompson, P. Sermanet, and A. Zisserman, "<a href="https://arxiv.org/abs/1904.07846">Temporal Cycle-Consistency Learning</a>," <em>CVPR</em>, 2019.</li>
+          <li id="ref-epictent">Y. Jang, B. Sullivan, C. Ludwig, I. Gilchrist, D. Damen, and W. Mayol-Cuevas, "<a href="https://openaccess.thecvf.com/content_ICCVW_2019/papers/EPIC/Jang_EPIC-Tent_An_Egocentric_Video_Dataset_for_Camping_Tent_Assembly_ICCVW_2019_paper.pdf">EPIC-Tent: An Egocentric Video Dataset for Camping Tent Assembly</a>," <em>ICCV Workshops</em>, 2019.</li>
+          <li id="ref-100doh">D. Shan, J. Geng, M. Shu, and D. F. Fouhey, "<a href="https://arxiv.org/abs/2006.06669">Understanding Human Hands in Contact at Internet Scale</a>," <em>CVPR</em>, 2020.</li>
+          <li id="ref-trek150">M. Dunnhofer, A. Furnari, G. M. Farinella, and C. Micheloni, "<a href="https://arxiv.org/abs/2108.13665">Is First Person Vision Challenging for Object Tracking?</a>," <em>ICCV Workshops</em>, 2021.</li>
+          <li id="ref-h2o">T. Kwon, B. Tekin, J. Stuhmer, F. Bogo, and M. Pollefeys, "<a href="../projects/h2o/">H2O: Two Hands Manipulating Objects for First Person Interaction Recognition</a>," <em>ICCV</em>, 2021.</li>
+          <li id="ref-ego4d">K. Grauman et al., "<a href="https://arxiv.org/abs/2110.07058">Ego4D: Around the World in 3,000 Hours of Egocentric Video</a>," <em>CVPR</em>, 2022.</li>
+          <li id="ref-assembly101">F. Sener et al., "<a href="https://arxiv.org/abs/2203.14712">Assembly101: A Large-Scale Multi-View Video Dataset for Understanding Procedural Activities</a>," <em>CVPR</em>, 2022.</li>
+          <li id="ref-casa">T. Kwon, B. Tekin, S. Tang, and M. Pollefeys, "<a href="../projects/casa/">Context-Aware Sequence Alignment using 4D Skeletal Augmentation</a>," <em>CVPR</em>, 2022.</li>
+          <li id="ref-egobody">S. Zhang, Q. Ma, Y. Zhang, Z. Qian, T. Kwon, M. Pollefeys, F. Bogo, and S. Tang, "<a href="../index.html#egobody">EgoBody: Human Body Shape and Motion of Interacting People from Head-Mounted Devices</a>," <em>ECCV</em>, 2022.</li>
+          <li id="ref-r3m">S. Nair, A. Rajeswaran, V. Kumar, C. Finn, and A. Gupta, "<a href="https://arxiv.org/abs/2203.12601">R3M: A Universal Visual Representation for Robot Manipulation</a>," <em>CoRL</em>, 2022.</li>
+          <li id="ref-arctic">Z. Fan et al., "<a href="https://arxiv.org/abs/2204.13662">ARCTIC: A Dataset for Dexterous Bimanual Hand-Object Manipulation</a>," <em>CVPR</em>, 2023.</li>
+          <li id="ref-lavila">Y. Zhao, I. Misra, P. Krahenbuhl, and R. Girdhar, "<a href="https://arxiv.org/abs/2212.04501">Learning Video Representations from Large Language Models</a>," <em>CVPR</em>, 2023.</li>
+          <li id="ref-aria">J. Engel et al., "<a href="https://arxiv.org/abs/2308.13561">Project Aria: A New Tool for Egocentric Multi-Modal AI Research</a>," <em>arXiv:2308.13561</em>, 2023.</li>
+          <li id="ref-adt">X. Pan et al., "<a href="https://arxiv.org/abs/2306.06362">Aria Digital Twin: A New Benchmark Dataset for Egocentric 3D Machine Perception</a>," <em>ICCV</em>, 2023.</li>
+          <li id="ref-holoassist">X. Wang, T. Kwon, M. Rad, et al., "<a href="../index.html#holoassist">HoloAssist: An Egocentric Human Interaction Dataset for Interactive AI Assistants in the Real World</a>," <em>ICCV</em>, 2023.</li>
+          <li id="ref-epicfields">V. Tschernezki et al., "<a href="https://arxiv.org/abs/2306.08731">EPIC Fields: Marrying 3D Geometry and Video Understanding</a>," <em>NeurIPS</em>, 2023.</li>
+          <li id="ref-mimicplay">C. Wang, L. Fan, J. Sun, R. Zhang, L. Fei-Fei, D. Xu, Y. Zhu, and A. Anandkumar, "<a href="https://arxiv.org/abs/2302.12422">MimicPlay: Long-Horizon Imitation Learning by Watching Human Play</a>," <em>CoRL</em>, 2023.</li>
+          <li id="ref-egoexo4d">K. Grauman et al., "<a href="https://arxiv.org/abs/2311.18259">Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives</a>," <em>CVPR</em>, 2024.</li>
+          <li id="ref-dexcap">C. Wang, H. Shi, W. Wang, R. Zhang, L. Fei-Fei, and C. K. Liu, "<a href="https://arxiv.org/abs/2403.07788">DexCap: Scalable and Portable Mocap Data Collection System for Dexterous Manipulation</a>," <em>RSS</em>, 2024.</li>
+          <li id="ref-vid2robot">V. Jain et al., "<a href="https://arxiv.org/abs/2403.12943">Vid2Robot: End-to-End Video-Conditioned Policy Learning with Cross-Attention Transformers</a>," <em>RSS</em>, 2024.</li>
+          <li id="ref-thesis">T. Kwon, "<a href="https://doi.org/10.3929/ethz-b-000737584">Action Recognition in Egocentric Vision</a>," <em>Doctoral Dissertation, ETH Zurich</em>, 2024.</li>
+          <li id="ref-hdepic">T. Perrett et al., "<a href="https://arxiv.org/abs/2502.04144">HD-EPIC: A Highly-Detailed Egocentric Video Dataset</a>," <em>CVPR</em>, 2025.</li>
+          <li id="ref-egomimic">S. Kareer et al., "<a href="https://arxiv.org/abs/2410.24221">EgoMimic: Scaling Imitation Learning via Egocentric Video</a>," <em>ICRA</em>, 2025.</li>
+          <li id="ref-grootn1">J. Bjorck et al., "<a href="https://arxiv.org/abs/2503.14734">GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</a>," <em>arXiv:2503.14734</em>, 2025.</li>
+          <li id="ref-cosmosreason1">A. Azzolini et al., "<a href="https://arxiv.org/abs/2503.15558">Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning</a>," <em>arXiv:2503.15558</em>, 2025.</li>
+          <li id="ref-geminirobotics">Gemini Robotics Team, "<a href="https://arxiv.org/abs/2503.20020">Gemini Robotics: Bringing AI into the Physical World</a>," <em>arXiv:2503.20020</em>, 2025.</li>
+          <li id="ref-egopressure">Y. Zhao, T. Kwon, P. Streli, M. Pollefeys, and C. Holz, "<a href="../index.html#egopressure">EgoPressure: A Dataset for Hand Pressure and Pose Estimation in Egocentric Vision</a>," <em>CVPR</em>, 2025.</li>
+          <li id="ref-egoworld">J. Park, A. S. Ye, and T. Kwon, "<a href="../index.html#egoworld">EgoWorld: Translating Exocentric View to Egocentric View using Rich Exocentric Observations</a>," <em>ICLR</em>, 2026.</li>
+          <li id="ref-egoxtreme">T. Yoon, Y. Han, S. Ji, J. Park, S. Kim, T. Kwon, and H.-S. Kim, "<a href="../index.html#egoxtreme">EgoXtreme: A Dataset for Robust Object Pose Estimation in Egocentric Views under Extreme Conditions</a>," <em>CVPR</em>, 2026.</li>
+          <li id="ref-ahead">S. J. Kim, J. Lee, F. Spinola, T. Kwon, and M. Moghaddam, "<a href="../index.html#ahead">AHEAD: Anticipatory Hand-Driven Teleoperation via Human Intent Prediction</a>," <em>IROS</em>, 2026.</li>
+          <li id="ref-masa">T. Kwon, Z. Pataki, M. Rad, and M. Pollefeys, "<a href="../index.html#masa">Multi Activity Sequence Alignment via Implicit Clustering</a>," <em>BMVC</em>, 2026.</li>
+          <li id="ref-prose">Z. Chen, N. Lee, B. Sun, T. Kwon, M. Pollefeys, Z. Bauer, and S. Hong, "<a href="../index.html#prose">PROSE: Training-Free Egocentric Scene Registration with Vision-Language Models</a>," <em>CoRL</em>, 2026.</li>
+          <li id="ref-assemblyhandsx">T. Banno et al., "<a href="https://arxiv.org/abs/2509.23888">AssemblyHands-X: Modeling Hand, Body, and Visual Context for Understanding Bimanual Human Activities</a>," <em>WACV</em>, 2027.</li>
+          <li id="ref-microgesture">T. Kwon, E. Ristani, D. Kang, M. Pollefeys, and L. Guan, "<a href="../index.html#microgesture">Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion</a>," <em>IEEE RA-L</em>, 2027.</li>
+        </ol>
+        <p class="last-updated">Last updated: <time datetime="2026-12-17">December 17, 2026</time></p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div><a href="../index.html#about">Taein Kwon</a><a href="#page-top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
