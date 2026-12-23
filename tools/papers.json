@@ -15,7 +15,8 @@
       "Paper": "https://doi.org/10.1109/LRA.2026.3752314"
     },
     "doi": "10.1109/LRA.2026.3752314",
-    "journal": "IEEE Robotics and Automation Letters"
+    "journal": "IEEE Robotics and Automation Letters",
+    "order": 0
   },
   {
     "id": "efm",
@@ -24,15 +25,16 @@
     "venue": "International Conference on Learning Representations (ICLR)",
     "year": 2027,
     "selected": true,
-    "image": "images/EgoWorld.webp",
+    "image": "images/efm.webp",
     "notes": "Equal supervision and corresponding authorship with Tae-Kyun Kim.",
     "distinction": null,
     "lead": "Directly estimates elastic parameters from observed multi-view motion without inverse simulation.",
-    "summary": "Combines an F-GNN for unobserved volumetric deformation with a space-time weak formulation to solve elastic parameters in a single linear solve without simulation.",
+    "summary": "We present EfM (Elasticity from Motion), which recovers Young's modulus and Poisson's ratio from multi-view video in a single linear solve without simulation, combining an F-GNN for unobserved volumetric deformation with a space-time weak formulation. On PAC-NeRF and Spring-Gaus-Diverse, it cuts Young's modulus error by 7.5x and 3.3x and runs in 0.74 s.",
     "links": {
       "Project": "https://cmin-lee.github.io/EfM/",
       "Paper": "https://cmin-lee.github.io/EfM/"
-    }
+    },
+    "order": -1
   },
   {
     "id": "rsa",
@@ -50,7 +52,8 @@
       "Project": "https://qm-ipalab.github.io/RIGID/",
       "Paper": "https://arxiv.org/pdf/2610.24705",
       "Code": "https://github.com/QM-IPAlab/RIGID"
-    }
+    },
+    "order": 2
   },
   {
     "id": "prose",
@@ -66,7 +69,8 @@
     "summary": "PROSE is a training-free method for registering egocentric RGB captures across time. It combines foundation-model-based 3D scene graphs with vision-language model object matching and geometric verification, requiring no depth sensor, training, or annotated graphs while outperforming existing registration baselines.",
     "links": {
       "Paper": "https://arxiv.org/abs/2606.16569"
-    }
+    },
+    "order": 3
   },
   {
     "id": "masa",
@@ -82,7 +86,8 @@
     "summary": "We propose a sequence alignment framework for unconstrained multi-activity videos using implicit clustering. By jointly performing clip-level clustering and frame-level temporal alignment with dual augmentations, the model learns discriminative representations across H2O, PennAction, and IKEA ASM.",
     "links": {
       "Paper": "https://arxiv.org/abs/2503.12519"
-    }
+    },
+    "order": 4
   },
   {
     "id": "fs23k",
@@ -100,7 +105,8 @@
       "Project": "projects/fs23k/index.html",
       "Paper": "https://arxiv.org/abs/2603.19523",
       "Code": "https://github.com/chan-alyssa/Fingerspelling-Recognition/"
-    }
+    },
+    "order": 5
   },
   {
     "id": "ahead",
@@ -116,7 +122,8 @@
     "summary": "We present AHEAD, a real-time VR teleoperation system that anticipates operator intent for proactive, hand-driven robot control. AHEAD processes a short window of 3D hand and head signals alongside scene context through an attention-based classifier to predict the intended grasp object and placement slot before motion completion.",
     "links": {
       "Paper": "https://arxiv.org/abs/2607.15172"
-    }
+    },
+    "order": 6
   },
   {
     "id": "egoxtreme",
@@ -134,7 +141,8 @@
       "Project": "https://taegyoun88.github.io/EgoXtreme/",
       "Paper": "https://arxiv.org/abs/2603.25135",
       "Code": "https://github.com/taegyoun88/EgoXtreme"
-    }
+    },
+    "order": 7
   },
   {
     "id": "egoworld",
@@ -151,7 +159,8 @@
     "links": {
       "Project": "https://redorangeyellowy.github.io/EgoWorld/",
       "Paper": "https://arxiv.org/abs/2506.17896"
-    }
+    },
+    "order": 8
   },
   {
     "id": "jegal",
@@ -169,7 +178,8 @@
       "Project": "https://www.robots.ox.ac.uk/~vgg/research/jegal/",
       "Paper": "https://arxiv.org/abs/2503.22668",
       "Code": "https://github.com/Sindhu-Hegde/jegal"
-    }
+    },
+    "order": 9
   },
   {
     "id": "egopressure",
@@ -186,7 +196,8 @@
     "links": {
       "Project": "https://yiming-zhao.github.io/EgoPressure/",
       "Paper": "https://arxiv.org/abs/2409.02224"
-    }
+    },
+    "order": 10
   },
   {
     "id": "holoassist",
@@ -205,7 +216,8 @@
       "Paper": "https://openaccess.thecvf.com/content/ICCV2023/papers/Wang_HoloAssist_an_Egocentric_Human_Interaction_Dataset_for_Interactive_AI_Assistants_ICCV_2023_paper.pdf",
       "Supplement": "https://openaccess.thecvf.com/content/ICCV2023/supplemental/Wang_HoloAssist_an_Egocentric_ICCV_2023_supplemental.pdf",
       "arXiv": "https://arxiv.org/abs/2309.17024"
-    }
+    },
+    "order": 11
   },
   {
     "id": "casar",
@@ -221,7 +233,8 @@
     "summary": "Contact-aware Skeletal Action Recognition (CaSAR) models hand-object interactions through spatial representations of contact joints and non-contact joints across each frame of an action sequence to improve skeletal action classification.",
     "links": {
       "Paper": "https://arxiv.org/abs/2309.10001"
-    }
+    },
+    "order": 12
   },
   {
     "id": "egobody",
@@ -239,7 +252,8 @@
       "Project": "https://sanweiliti.github.io/egobody/egobody.html",
       "Paper": "https://arxiv.org/pdf/2112.07642.pdf",
       "Code": "https://github.com/sanweiliti/EgoBody"
-    }
+    },
+    "order": 13
   },
   {
     "id": "casa",
@@ -258,7 +272,8 @@
       "Paper": "https://arxiv.org/abs/2204.12223",
       "Video": "https://youtu.be/7-ATWx7BOo0",
       "Code": "https://github.com/taeinkwon/casa"
-    }
+    },
+    "order": 14
   },
   {
     "id": "h2o",
@@ -276,7 +291,8 @@
       "Project": "projects/h2o/index.html",
       "Paper": "https://arxiv.org/abs/2104.11181",
       "Video": "https://www.youtube.com/watch?v=ZGobBcsxmYQ"
-    }
+    },
+    "order": 15
   },
   {
     "id": "fridge",
@@ -293,6 +309,7 @@
     "links": {
       "Paper": "https://dl.acm.org/doi/10.1145/2975167.2985644"
     },
-    "doi": "10.1145/2975167.2985644"
+    "doi": "10.1145/2975167.2985644",
+    "order": 16
   }
 ]

@@ -10,7 +10,7 @@ BASE = "https://" + (ROOT / "CNAME").read_text(encoding="utf-8").strip() + "/"
 PERSON = BASE + "#taein-kwon"
 ARCHIVE = BASE + "publications/"
 DATA = Path(__file__).with_name("papers.json")
-papers = sorted(json.loads(DATA.read_text(encoding="utf-8")), key=lambda r: -r["year"])
+papers = sorted(json.loads(DATA.read_text(encoding="utf-8")), key=lambda r: (-r["year"], r.get("order", 99)))
 assert len({p["id"] for p in papers}) == len(papers)
 for paper in papers:
     assert re.fullmatch(r"[a-z0-9-]+", paper["id"])

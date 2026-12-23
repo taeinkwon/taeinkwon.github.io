@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://taeinkwon.com/images/taeinkwon.webp">
   <link rel="icon" href="../images/favicon.png">
-  <link rel="stylesheet" href="../stylesheet.css?v=28">
-  <script src="../site.js?v=28" defer></script>
+  <link rel="stylesheet" href="../stylesheet.css?v=32">
+  <script src="../site.js?v=32" defer></script>
   
   <script type="application/ld+json">
 {
@@ -29,6 +29,36 @@
     "name": "Taein Kwon"
   },
   "hasPart": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://taeinkwon.com/publications/#efm",
+      "url": "https://taeinkwon.com/publications/#efm",
+      "headline": "EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion",
+      "name": "EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Changmin Lee"
+        },
+        {
+          "@type": "Person",
+          "name": "Taein Kwon",
+          "@id": "https://taeinkwon.com/#taein-kwon"
+        },
+        {
+          "@type": "Person",
+          "name": "Tae-Kyun Kim"
+        }
+      ],
+      "description": "Directly estimates elastic parameters from observed multi-view motion without inverse simulation.",
+      "image": "https://taeinkwon.com/images/efm.webp",
+      "datePublished": "2027",
+      "sameAs": "https://cmin-lee.github.io/EfM/",
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "International Conference on Learning Representations (ICLR) 2027 proceedings"
+      }
+    },
     {
       "@type": "ScholarlyArticle",
       "@id": "https://taeinkwon.com/publications/#microgesture",
@@ -70,36 +100,6 @@
         "@type": "PropertyValue",
         "propertyID": "DOI",
         "value": "10.1109/LRA.2026.3752314"
-      }
-    },
-    {
-      "@type": "ScholarlyArticle",
-      "@id": "https://taeinkwon.com/publications/#efm",
-      "url": "https://taeinkwon.com/publications/#efm",
-      "headline": "EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion",
-      "name": "EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion",
-      "author": [
-        {
-          "@type": "Person",
-          "name": "Changmin Lee"
-        },
-        {
-          "@type": "Person",
-          "name": "Taein Kwon",
-          "@id": "https://taeinkwon.com/#taein-kwon"
-        },
-        {
-          "@type": "Person",
-          "name": "Tae-Kyun Kim"
-        }
-      ],
-      "description": "Directly estimates elastic parameters from observed multi-view motion without inverse simulation.",
-      "image": "https://taeinkwon.com/images/EgoWorld.webp",
-      "datePublished": "2027",
-      "sameAs": "https://cmin-lee.github.io/EfM/",
-      "isPartOf": {
-        "@type": "CreativeWork",
-        "name": "International Conference on Learning Representations (ICLR) 2027 proceedings"
       }
     },
     {
@@ -728,6 +728,21 @@
       </div>
       <section class="year" id="year-2027">
         <h2>2027</h2>
+        <article class="paper" id="efm" data-selected>
+          <img loading="lazy" src="../images/efm.webp" alt="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion (International Conference on Learning Representations (ICLR) 2027)">
+          <div>
+            <h3><a href="https://cmin-lee.github.io/EfM/">EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion</a></h3>
+            <p class="authors">Changmin Lee, <u>Taein Kwon</u>**, Tae-Kyun Kim**</p>
+            <p class="venue"><em>International Conference on Learning Representations (ICLR) 2027</em></p>
+            <p class="notes">Equal supervision and corresponding authorship with Tae-Kyun Kim.</p>
+            <p class="takeaway">Directly estimates elastic parameters from observed multi-view motion without inverse simulation.</p>
+            <div class="resources"><a href="https://cmin-lee.github.io/EfM/">Project</a> <a href="https://cmin-lee.github.io/EfM/">Paper</a></div>
+            <details>
+              <summary>Summary</summary>
+              <p>We present EfM (Elasticity from Motion), which recovers Young&#x27;s modulus and Poisson&#x27;s ratio from multi-view video in a single linear solve without simulation, combining an F-GNN for unobserved volumetric deformation with a space-time weak formulation. On PAC-NeRF and Spring-Gaus-Diverse, it cuts Young&#x27;s modulus error by 7.5x and 3.3x and runs in 0.74 s.</p>
+            </details>
+          </div>
+        </article>
         <article class="paper" id="microgesture" data-selected>
           <img loading="lazy" src="../images/microgesture.webp" alt="Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion (Robotics and Automation Letters (RA-L) 2027)">
           <div>
@@ -739,21 +754,6 @@
             <details>
               <summary>Summary</summary>
               <p>We propose a microgesture recognition system that fuses egocentric hand tracking with inertial sensing from a lightweight IMU glove. Our Transformer-based framework models cross-modal timing to enable robust, real-time microgesture interaction for VR and wearable devices.</p>
-            </details>
-          </div>
-        </article>
-        <article class="paper" id="efm" data-selected>
-          <img loading="lazy" src="../images/EgoWorld.webp" alt="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion (International Conference on Learning Representations (ICLR) 2027)">
-          <div>
-            <h3><a href="https://cmin-lee.github.io/EfM/">EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion</a></h3>
-            <p class="authors">Changmin Lee, <u>Taein Kwon</u>**, Tae-Kyun Kim**</p>
-            <p class="venue"><em>International Conference on Learning Representations (ICLR) 2027</em></p>
-            <p class="notes">Equal supervision and corresponding authorship with Tae-Kyun Kim.</p>
-            <p class="takeaway">Directly estimates elastic parameters from observed multi-view motion without inverse simulation.</p>
-            <div class="resources"><a href="https://cmin-lee.github.io/EfM/">Project</a> <a href="https://cmin-lee.github.io/EfM/">Paper</a></div>
-            <details>
-              <summary>Summary</summary>
-              <p>Combines an F-GNN for unobserved volumetric deformation with a space-time weak formulation to solve elastic parameters in a single linear solve without simulation.</p>
             </details>
           </div>
         </article>

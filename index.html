@@ -13,8 +13,8 @@
   <meta property="og:type" content="profile">
   <meta property="og:image" content="https://taeinkwon.com/images/taeinkwon.webp">
   <link rel="icon" href="images/favicon.png">
-  <link rel="stylesheet" href="stylesheet.css?v=28">
-  <script src="site.js?v=28" defer></script>
+  <link rel="stylesheet" href="stylesheet.css?v=32">
+  <script src="site.js?v=32" defer></script>
   
   <script type="application/ld+json">
 {
@@ -131,7 +131,11 @@
       <ul>
         <li>
           <time datetime="2026-12">Dec 2026</time>
-          <p><a href="https://cmin-lee.github.io/EfM/">EfM</a> accepted to <strong>International Conference on Learning Representations (ICLR) 2027</strong> (corresponding authors).</p>
+          <p><a href="#efm">EfM</a> accepted to <strong>International Conference on Learning Representations (ICLR) 2027</strong> (corresponding authors).</p>
+        </li>
+        <li>
+          <time datetime="2026-12">Dec 2026</time>
+          <p>Two workshops accepted to <strong>CVPR 2027</strong>: <strong>Sense of Space: Vision and Touch for Physical Intelligence</strong> and <strong>Causal-Temporal Narrative AI: Understanding Why Things Happen in Video</strong>.</p>
         </li>
         <li>
           <time datetime="2026-11">Nov 2026</time>
@@ -227,6 +231,21 @@
       </div>
       <section class="year" id="year-2027">
         <h3 class="year-label">2027</h3>
+        <article class="paper" id="efm" data-selected>
+          <img loading="lazy" src="images/efm.webp" alt="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion (International Conference on Learning Representations (ICLR) 2027)">
+          <div>
+            <h4><a href="https://cmin-lee.github.io/EfM/">EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion</a></h4>
+            <p class="authors">Changmin Lee, <u>Taein Kwon</u>**, Tae-Kyun Kim**</p>
+            <p class="venue"><em>International Conference on Learning Representations (ICLR) 2027</em></p>
+            <p class="notes">Equal supervision and corresponding authorship with Tae-Kyun Kim.</p>
+            <p class="takeaway">Directly estimates elastic parameters from observed multi-view motion without inverse simulation.</p>
+            <div class="resources"><a href="https://cmin-lee.github.io/EfM/">Project</a> <a href="https://cmin-lee.github.io/EfM/">Paper</a></div>
+            <details>
+              <summary>Summary</summary>
+              <p>We present EfM (Elasticity from Motion), which recovers Young&#x27;s modulus and Poisson&#x27;s ratio from multi-view video in a single linear solve without simulation, combining an F-GNN for unobserved volumetric deformation with a space-time weak formulation. On PAC-NeRF and Spring-Gaus-Diverse, it cuts Young&#x27;s modulus error by 7.5x and 3.3x and runs in 0.74 s.</p>
+            </details>
+          </div>
+        </article>
         <article class="paper" id="microgesture" data-selected>
           <img loading="lazy" src="images/microgesture.webp" alt="Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion (Robotics and Automation Letters (RA-L) 2027)">
           <div>
@@ -238,21 +257,6 @@
             <details>
               <summary>Summary</summary>
               <p>We propose a microgesture recognition system that fuses egocentric hand tracking with inertial sensing from a lightweight IMU glove. Our Transformer-based framework models cross-modal timing to enable robust, real-time microgesture interaction for VR and wearable devices.</p>
-            </details>
-          </div>
-        </article>
-        <article class="paper" id="efm" data-selected>
-          <img loading="lazy" src="images/EgoWorld.webp" alt="EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion (International Conference on Learning Representations (ICLR) 2027)">
-          <div>
-            <h4><a href="https://cmin-lee.github.io/EfM/">EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion</a></h4>
-            <p class="authors">Changmin Lee, <u>Taein Kwon</u>**, Tae-Kyun Kim**</p>
-            <p class="venue"><em>International Conference on Learning Representations (ICLR) 2027</em></p>
-            <p class="notes">Equal supervision and corresponding authorship with Tae-Kyun Kim.</p>
-            <p class="takeaway">Directly estimates elastic parameters from observed multi-view motion without inverse simulation.</p>
-            <div class="resources"><a href="https://cmin-lee.github.io/EfM/">Project</a> <a href="https://cmin-lee.github.io/EfM/">Paper</a></div>
-            <details>
-              <summary>Summary</summary>
-              <p>Combines an F-GNN for unobserved volumetric deformation with a space-time weak formulation to solve elastic parameters in a single linear solve without simulation.</p>
             </details>
           </div>
         </article>
@@ -641,7 +645,10 @@
         </li>
         <li>
           <span class="role">Organizer</span>
-          <p>Workshop Organizer: Sense of Space: Vision and Touch for Physical Intelligence (CVPR 2027); Causal-Temporal Narrative AI: Understanding Why Things Happen in Video (CVPR 2027); HoloAssist Challenge Chair at CVPR EgoVis Workshop (2024-2026); <a href="https://sites.google.com/view/egocentric-hand-body-activity">Human Body, Hands, and Activities (HBHA) Workshop</a> and H2O Challenge at ECCV 2022</p>
+          <p>Workshop Organizer: Sense of Space: Vision and Touch for Physical Intelligence (CVPR 2027)<br>
+          Workshop Organizer: Causal-Temporal Narrative AI: Understanding Why Things Happen in Video (CVPR 2027)<br>
+          HoloAssist Challenge Chair at <a href="https://egovis.github.io/">CVPR EgoVis Workshop</a> (2024-2026)<br>
+          <a href="https://sites.google.com/view/egocentric-hand-body-activity">Human Body, Hands, and Activities (HBHA) Workshop</a> and H2O Challenge at ECCV 2022</p>
         </li>
         <li>
           <span class="role">Reviewer</span>
