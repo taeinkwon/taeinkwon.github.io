@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion · IEEE RA-L 2027</title>
+  <link rel="canonical" href="https://taeinkwon.com/projects/microgesture/">
+  <meta name="description" content="Fusing egocentric hand tracking with inertial signals from a lightweight IMU glove for real-time microgesture recognition.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://taeinkwon.com/projects/microgesture/">
+  <meta property="og:title" content="Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion">
+  <meta property="og:description" content="Fusing egocentric hand tracking with inertial signals from a lightweight IMU glove for real-time microgesture recognition.">
+  <meta property="og:image" content="https://taeinkwon.com/projects/microgesture/media/social.jpg">
+  <meta property="og:image:alt" content="Five gestures made with the pink sensor glove">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_journal_title" content="IEEE Robotics and Automation Letters">
+  <meta name="citation_doi" content="10.1109/LRA.2026.3752314">
+  <meta name="citation_volume" content="12">
+  <meta name="citation_issue" content="1">
+  <meta name="citation_firstpage" content="797">
+  <meta name="citation_lastpage" content="804">
+  <meta name="citation_title" content="Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion">
+  <meta name="citation_author" content="Taein Kwon">
+  <meta name="citation_author" content="Ergys Ristani">
+  <meta name="citation_author" content="Dongho Kang">
+  <meta name="citation_author" content="Marc Pollefeys">
+  <meta name="citation_author" content="Li Guan">
+  <meta name="citation_publication_date" content="2027">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://taeinkwon.com/projects/microgesture/#article",
+  "url": "https://taeinkwon.com/projects/microgesture/",
+  "headline": "Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion",
+  "name": "Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Taein Kwon",
+      "@id": "https://taeinkwon.com/#taein-kwon"
+    },
+    {
+      "@type": "Person",
+      "name": "Ergys Ristani"
+    },
+    {
+      "@type": "Person",
+      "name": "Dongho Kang"
+    },
+    {
+      "@type": "Person",
+      "name": "Marc Pollefeys"
+    },
+    {
+      "@type": "Person",
+      "name": "Li Guan"
+    }
+  ],
+  "description": "Fusing egocentric hand tracking with inertial signals from a lightweight IMU glove for real-time microgesture recognition.",
+  "image": "https://taeinkwon.com/projects/microgesture/media/social.jpg",
+  "datePublished": "2027",
+  "sameAs": "https://doi.org/10.1109/LRA.2026.3752314",
+  "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "1",
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "12",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "IEEE Robotics and Automation Letters"
+      }
+    }
+  },
+  "pagination": "797-804",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.1109/LRA.2026.3752314"
+  }
+}
+  </script>
+  <style>
+@font-face{font-family:Lato;src:url(../../fonts/Lato_400Regular.woff);font-display:swap}
+@font-face{font-family:Lato;src:url(../../fonts/Lato_700Bold.woff);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#172a39;--blue:#205e92;--muted:#576a78;--line:#dce4ea;--tint:#f3f7fa}
+html{scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:white;font:1.125rem/1.65 Lato,Arial,sans-serif}
+a{color:var(--blue);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button{cursor:pointer;padding:0;background:transparent;color:var(--blue);border:none;font:inherit}
+:focus-visible{outline:3px solid #ba4c28;outline-offset:4px}
+svg{width:1.22em;height:1.22em;flex-shrink:0;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.8}
+[hidden]{display:none!important}
+.wrap{width:min(1072px,90%);margin-inline:auto}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap,nav .wrap div,.name,footer,.actions,.actions a,.authors,.org,.cite,#copy,.chapters,.chapters button{display:flex;align-items:center}
+nav .wrap,footer,.cite,.chapters{justify-content:space-between}
+nav .wrap{height:68px}
+nav .wrap div{gap:32px;font-size:1rem}
+nav a{color:var(--ink)}
+.name{gap:10px;font-weight:700;letter-spacing:-.03em;font-size:1.24rem}
+.name svg{width:31px;height:34px;color:var(--blue)}
+header{text-align:center;padding-top:clamp(38px,4vw,63px)}
+.venue{font-weight:700;font-size:1rem;line-height:1.35;color:var(--blue);letter-spacing:.018em;margin:0}
+h1,h2,h3{line-height:1.14;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{max-width:970px;margin:17px auto 22px;font-size:clamp(2rem,4.55vw,3.31rem);letter-spacing:-.038em}
+.authors,.org,.actions{justify-content:center}
+.authors,.org{flex-wrap:wrap;gap:4px 25px;line-height:1.35}
+.authors{font-size:1.17rem}
+sup{font-size:.68em;line-height:0;color:var(--muted);margin-left:2px}
+.org{font-size:1rem;color:var(--muted);margin:9px 0 0;gap:16px}
+.actions{gap:11px;margin:26px auto 0}
+.actions a{gap:9px;background:var(--ink);font-size:1rem;line-height:1.3;color:white;border-radius:24px;padding:11px 21px;font-weight:700}
+.actions a:hover{background:var(--blue);text-decoration:none}
+.gallery{padding:32px 0 33px;border-bottom:1px solid var(--line)}
+.gestures{display:flex;justify-content:center;gap:3.4%}
+.gestures+.gestures{margin-top:26px}
+figure{margin:0}
+.gestures figure{position:relative;width:14%;text-align:center}
+.gestures img{display:block;width:100%;height:auto}
+.gestures svg{position:absolute;top:0;left:0;width:100%;height:calc(100% - 30px);color:#196cad;stroke-width:4.2;pointer-events:none}
+.gestures figcaption,.hardware figcaption{font-weight:700;font-size:1rem;margin-top:9px;line-height:21px}
+#copy:hover span{text-decoration:underline;text-underline-offset:4px}
+.main{max-width:880px}
+.main section{margin-top:62px}
+p{margin:14px 0;color:#344854}
+.intro{font-size:1.27rem;line-height:1.62;max-width:850px;margin:26px auto 0;text-align:center;text-wrap:pretty}
+h2{font-size:2.1rem;margin-bottom:20px}
+h3{font-size:1.4rem;margin-top:26px;letter-spacing:-.02em}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101820;border-radius:10px}
+.chapters{gap:6px;flex-wrap:wrap;padding:13px 0}
+.chapters button{padding:6px 9px;font-size:1rem;gap:7px;border-radius:5px;color:var(--ink);font-weight:700}
+.chapters span{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:400;font-size:.9rem}
+.chapters button:hover,.chapters [aria-current=true]{background:#e6f0f8}
+.hardware{display:flex;gap:2.5%;margin:27px 0;text-align:center}
+.hardware figure{width:31.66%}
+.hardware img{width:100%;aspect-ratio:1;display:block;object-fit:cover;border-radius:8px}
+.scores{padding:25px 0;margin:26px 0 36px;border-block:1px solid var(--line);font-size:1rem}
+.scores figcaption{font-weight:700;margin-bottom:14px}
+.scores div{display:grid;align-items:center;grid-template-columns:145px auto 60px;gap:12px;margin-top:12px}
+.scores i{height:18px;background:linear-gradient(to right,#98b6ce var(--value),var(--tint) var(--value));border-radius:2px}
+.scores div:last-child i{background:linear-gradient(to right,var(--blue) var(--value),var(--tint) var(--value))}
+.scores b{font-variant-numeric:tabular-nums;text-align:right}
+.cite h2{margin:0}
+#copy{font-size:1rem;gap:7px;font-weight:700}
+pre{font-size:.94rem;line-height:1.6;padding:24px;border-radius:8px;background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere}
+.doi,footer{font-size:1rem}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);margin-top:64px}
+.studyplots{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-top:30px;font-size:1rem}
+.studyplots figcaption{font-size:1.28rem;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.studyplots span{color:var(--muted);font-size:.95rem}
+.studyplots figure div{display:flex;justify-content:space-between;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.studyplots i{display:block;height:15px;background:linear-gradient(to right,#98b6ce var(--value),var(--tint) var(--value));border-radius:2px}
+.studyplots i:last-of-type{background:linear-gradient(to right,var(--blue) var(--value),var(--tint) var(--value))}
+.studyplots p{margin:20px 0 0}
+.finding{padding-left:18px;border-left:3px solid var(--blue);margin:24px 0}
+@media(max-width:900px){
+  .gestures figure{width:18%}
+  .gestures{gap:2%}
+  nav .wrap div{gap:20px}
+}
+@media(max-width:820px){
+  .chapters{display:grid;grid-template-columns:repeat(3,1fr)}
+  .authors{gap:9px 16px;font-size:1.06rem}
+  .gestures figcaption,.hardware figcaption{font-size:.93rem}
+  nav .wrap div{gap:18px}
+}
+@media(max-width:640px){
+  body{font-size:1.04rem}
+  .wrap{width:91%}
+  nav .wrap{height:56px}
+  .name{gap:5px;font-size:1rem}
+  .name svg{width:23px}
+  nav .wrap div{gap:14px;font-size:.91rem}
+  nav a[href="#method"],nav a[href="#study"]{display:none}
+  .venue{font-size:.9rem;text-wrap:balance}
+  header{padding-top:33px}
+  h1{font-size:clamp(1.76rem,6.9vw,2.36rem);margin:14px auto 18px}
+  .authors{max-width:380px;margin:auto;font-size:1rem;gap:7px 12px}
+  .org{font-size:.91rem;margin-top:11px}
+  .actions{gap:7px;margin-top:21px}
+  .actions a{padding:10px 14px;gap:6px;font-size:.94rem}
+  .studyplots{grid-template-columns:1fr;gap:28px}
+  .gallery{padding:30px 0 23px}
+  .gestures figure{width:18%}
+  .gestures figcaption{display:flex;min-height:36px;justify-content:center;align-items:flex-start;text-wrap:balance}
+  .gestures+.gestures{margin-top:13px}
+  .gestures figcaption,.hardware figcaption{margin-top:6px;font-size:.875rem;line-height:1.25}
+  .gestures svg{height:calc(100% - 42px)}
+  .intro{font-size:1.07rem;text-align:left;margin:24px 0}
+  .main section{margin-top:40px}
+  h2{font-size:1.75rem;margin-bottom:14px}
+  .chapters{grid-template-columns:1fr 1fr}
+  .chapters button{padding:6px 4px;font-size:.95rem}
+  .scores div{grid-template-columns:118px auto 47px;gap:6px;font-size:.89rem}
+  .scores i{height:14px}
+  pre{font-size:.85rem;padding:14px}
+}
+@media(max-width:380px){
+  .gestures{flex-wrap:wrap;gap:14px 2%}
+  .gestures figure{width:29%}
+  .gestures figcaption{min-height:0}
+  .gestures svg{height:calc(100% - 23.5px)}
+}
+@media(max-width:365px){nav .wrap div{gap:9px}.actions a{padding:10px;gap:5px}.name svg{display:none}.gestures figcaption{font-size:.81rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.placement{margin:22px 0 18px;border-block:1px solid var(--line);padding:18px 0 22px}
+.placement figcaption{color:var(--muted);font-size:1rem;margin-bottom:20px}
+.compare{display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:center}
+.map{position:relative;max-width:250px;margin:auto}
+.map img{width:100%;height:auto;display:block;border-radius:9px}
+.map button{position:absolute;transform:translate(-50%,-50%);height:28px;width:28px;border-radius:50%;display:grid;place-items:center}
+.map button::before{content:"";width:12px;height:12px;box-shadow:0 1px 5px #10223299;background:var(--ink);border:3px solid white;border-radius:50%}
+.map button[aria-pressed=true]::before,.map button:hover::before{width:16px;height:16px;background:#0573cf;box-shadow:0 0 0 5px #076bb855,0 1px 5px #1117}
+.placement output{display:block;font-weight:700;font-size:1rem;text-align:center;color:var(--blue);margin-top:10px}
+.placements>*{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:1rem;padding:8px 14px;line-height:1.55;width:100%;color:var(--ink);font-variant-numeric:tabular-nums}
+.placements>div{font-size:.94rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.placements button:first-of-type,.placements button:last-of-type{font-weight:bold}
+.placements button:first-of-type{border-bottom:1px solid var(--line)}
+.placements button:last-of-type{border-top:1px solid var(--line)}
+.placements button:hover{background:var(--tint)}
+.placements button[aria-pressed=true]{background:#e6f1fb;color:#154f83;box-shadow:inset 3px 0 var(--blue);font-weight:bold}
+@media(max-width:660px){
+  .compare{grid-template-columns:1fr;gap:12px}
+  .placements>*{padding:8px;font-size:.96rem}
+  .placements>div{font-size:.875rem}
+  .map{max-width:224px}
+}
+
+.overview{padding:40px 0 36px}
+.overview img{display:block;width:min(100%,695px);height:auto;margin:auto}
+.overview figcaption{font-size:1.17rem;color:#344854}
+.gallery{border-top:1px solid var(--line);max-width:950px}
+.gallery h2{text-align:center;font-size:1.72rem;margin-bottom:26px}
+@media(max-width:640px){
+  .overview{padding:29px 0 24px}
+  .overview figcaption{font-size:1.04rem;margin:18px 0 0}
+  .gallery h2{font-size:1.5rem}
+}
+
+  </style>
+  <script defer src="../../site.js"></script>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="../../index.html" class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15V4a1.5 1.5 0 0 1 3 0v7-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8a7.4 7.4 0 0 1-13.4 4.5l-4.1-6a1.7 1.7 0 0 1 2.6-2.1L8 15Z" stroke-width="1.45"/><circle cx="13" cy="16.5" r="1.55" fill="currentColor" stroke="none"/></svg> Taein Kwon</a>
+    <div><a href="#video">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#study">User study</a><a href="#citation">Citation</a></div>
+  </div>
+</nav>
+<main>
+<header class="wrap">
+  <p class="venue">IEEE Robotics and Automation Letters · 2027</p>
+  <h1>Glove-based Microgesture Recognition Using Egocentric Vision and IMU Fusion</h1>
+  <div class="authors"><span><a href="../../index.html">Taein Kwon</a><sup>1</sup></span> <span>Ergys Ristani<sup>1</sup></span> <span><a href="https://donghokang.net/">Dongho Kang</a><sup>2</sup></span> <span><a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a><sup>2</sup></span> <span><a href="https://www.liguan.org/home">Li Guan</a><sup>1</sup></span></div>
+  <p class="org"><span><sup>1</sup> Meta Reality Labs</span><span><sup>2</sup> ETH Zürich</span></p>
+  <div class="actions"><a href="https://doi.org/10.1109/LRA.2026.3752314"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6M9 16h5"/></svg> Paper</a><a href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5Z"/></svg> Video</a><a href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13q0-8 7-8v3q-4 0-4 5h4v6H3zm11 0q0-8 7-8v3q-4 0-4 5h4v6h-7z" stroke-width="1.7"/></svg> BibTeX</a></div>
+</header>
+<figure class="overview wrap">
+  <img src="media/overview.webp" width="2044" height="1056" fetchpriority="high" alt="A VR headset estimates hand pose from camera images. The glove measures motion with six IMUs. Combining these signals identifies a thumb swipe.">
+  <figcaption class="intro">A headset camera can miss microgestures such as a quick thumb swipe when one finger hides another. We combine hand tracking from egocentric vision with motion signals from six IMU sensors in a lightweight glove to recognize ten microgestures in real time.</figcaption>
+</figure>
+<section aria-label="Gesture vocabulary" class="gallery wrap">
+  <h2>Ten microgestures</h2>
+  <div class="gestures" aria-label="Swipes and tap"><figure><img src="media/g0.webp" width="251" height="375" alt=""><svg viewBox="0 0 251 375" aria-hidden="true"><path d="M158 35Q127 13 97 28m7-14-8 14 16 3"/></svg><figcaption>Left swipe</figcaption></figure>
+<figure><img src="media/g1.webp" width="251" height="375" alt=""><svg viewBox="0 0 251 375" aria-hidden="true"><path d="M95 26Q122 7 151 26m-4-15 5 16-17 1"/></svg><figcaption>Right swipe</figcaption></figure>
+<figure><img src="media/g2.webp" width="251" height="375" alt=""><svg viewBox="0 0 251 375" aria-hidden="true"><path d="M58 59l44-44m-18 1 19-2-2 18"/></svg><figcaption>Forward swipe</figcaption></figure>
+<figure><img src="media/g3.webp" width="251" height="375" alt=""><svg viewBox="0 0 251 375" aria-hidden="true"><path d="M111 27 68 69m2-18-3 19 19-2"/></svg><figcaption>Backward swipe</figcaption></figure>
+<figure><img src="media/g4.webp" width="251" height="375" alt=""><svg viewBox="0 0 251 375" aria-hidden="true"><path d="M167 6v45m-11-13 11 14 11-14"/></svg><figcaption>Tap</figcaption></figure>
+</div>
+  <div class="gestures" aria-label="Pinches and fist"><figure><img src="media/g5.webp" width="251" height="375" alt=""><figcaption>Index pinch</figcaption></figure>
+<figure><img src="media/g6.webp" width="251" height="375" alt=""><figcaption>Middle pinch</figcaption></figure>
+<figure><img src="media/g7.webp" width="251" height="375" alt=""><figcaption>Ring pinch</figcaption></figure>
+<figure><img src="media/g8.webp" width="251" height="375" alt=""><figcaption>Pinky pinch</figcaption></figure>
+<figure><img src="media/g9.webp" width="251" height="375" alt=""><figcaption>Fist</figcaption></figure>
+</div>
+</section>
+<div class="wrap main">
+  <section id="video">
+    <h2>Video</h2>
+    <video aria-label="Microgesture input in virtual reality" controls playsinline preload="none" width="1280" height="720" poster="media/maze.jpg" src="media/demo.mp4"> <a href="media/demo.mp4">Watch the video</a></video>
+  </section>
+  <section id="method">
+    <h2>How it works</h2>
+    <p>We designed and built a thin, lightweight textile glove compatible with existing vision-based hand tracking systems. The glove incorporates six inertial measurement units (IMUs) to measure acceleration and angular velocity, with one at each fingertip and one on the back of the hand. Its thin design allows the Meta Quest 2 to track 27 hand keypoints using its built-in cameras without any additional fine-tuning.</p>
+    <div class="hardware">
+      <figure><img src="media/device10.webp" alt="A single sensor in its white cover on the pink fabric" loading="lazy"><figcaption>Fingertip sensor</figcaption></figure>
+      <figure><img src="media/device6.webp" alt="Wires leading from each finger to the wrist" loading="lazy"><figcaption>Inner layer</figcaption></figure>
+      <figure><img src="media/device4.webp" alt="Assembled glove with the electronics at the wrist" loading="lazy"><figcaption>Assembled glove</figcaption></figure>
+    </div>
+    <p>We align the 200 Hz IMU readings with the 30 Hz hand poses. A Transformer processes one second of synchronized data at a time. During training, it learns both which gesture occurred and when it started and ended.</p>
+  </section>
+  <section id="results">
+    <h2>Results</h2>
+    <h3>Gesture recognition</h3>
+    <p>Combining the two signals gave the highest macro-F1 on our validation set. We trained the models on data from nine participants and used three other participants for validation and model selection.</p>
+    <figure class="scores">
+      <figcaption>Validation macro-F1</figcaption>
+      <div>Hand pose only<i style="--value:73.34%"></i><b>0.7334</b></div>
+      <div>IMUs only<i style="--value:82.58%"></i><b>0.8258</b></div>
+      <div>Hand pose + IMUs<i style="--value:89.15%"></i><b>0.8915</b></div>
+    </figure>
+    <h3 id="placement">IMU placement</h3>
+    <p>Where would you put a single sensor? We paired the same hand tracking system with one IMU at a time. The <strong>thumb tip</strong> gave the highest single-sensor macro-F1 (0.8454), followed by the middle fingertip (0.8374).</p>
+    <figure class="placement">
+      <figcaption>Select a sensor on the glove or a row to compare placements.</figcaption>
+      <div class="compare">
+        <div class="glove">
+          <div class="map">
+            <img loading="lazy" width="250" height="334" src="media/device6.webp" alt="Six sensors on the inner glove, one on each fingertip and one on the back of the hand">
+            <button type="button" style="left:84%;top:37%" data-point="thumb" aria-label="Thumb tip" aria-pressed="true"></button><button type="button" style="left:51%;top:11%" data-point="middle" aria-label="Middle fingertip" aria-pressed="false"></button><button type="button" style="left:36%;top:16%" data-point="ring" aria-label="Ring fingertip" aria-pressed="false"></button><button type="button" style="left:69%;top:16%" data-point="index" aria-label="Index fingertip" aria-pressed="false"></button><button type="button" style="left:24%;top:23%" data-point="pinky" aria-label="Pinky tip" aria-pressed="false"></button><button type="button" style="left:48%;top:56%" data-point="dorsum" aria-label="Back of hand" aria-pressed="false"></button>
+          </div>
+          <output aria-live="polite">Thumb tip · 0.8454</output>
+        </div>
+        <div class="placements" role="group" aria-label="Validation macro-F1 with hand tracking">
+          <div><span>Sensor setup</span><span>Validation macro-F1</span></div>
+          <button type="button" data-setup="none" aria-pressed="false"><span>Hand pose only</span><b>0.7334</b></button>
+<button type="button" data-setup="thumb" aria-pressed="true"><span>Thumb tip</span><b>0.8454</b></button>
+<button type="button" data-setup="middle" aria-pressed="false"><span>Middle fingertip</span><b>0.8374</b></button>
+<button type="button" data-setup="ring" aria-pressed="false"><span>Ring fingertip</span><b>0.7892</b></button>
+<button type="button" data-setup="index" aria-pressed="false"><span>Index fingertip</span><b>0.7885</b></button>
+<button type="button" data-setup="pinky" aria-pressed="false"><span>Pinky tip</span><b>0.7799</b></button>
+<button type="button" data-setup="dorsum" aria-pressed="false"><span>Back of hand</span><b>0.7712</b></button>
+<button type="button" data-setup="all" aria-pressed="false"><span>All six IMUs</span><b>0.8915</b></button>
+        </div>
+      </div>
+    </figure>
+    <p>With hand tracking, one thumb sensor produced a gain of 0.1120 in macro-F1. All six sensors together produced a gain of 0.1581.</p>
+    <h3>Real-time recognition</h3>
+    <p>We tested the system live with new participants, without calibrating it for each person. With their hand resting on a table, participants performed gestures on cue. Macro-F1 was <strong>0.7086</strong> across all ten gestures and <strong>0.795</strong> for the four swipes and tap used in the demos.</p>
+  </section>
+  <section id="study">
+    <h2>User study</h2>
+    <p>Each of the participants used directional swipes to navigate a maze twice, once with bare-hand tracking and once with the IMU glove. Five tried bare-hand tracking first and four started with the glove.</p>
+    <p class="finding"><strong>Eight of nine participants finished faster with the glove.</strong> When asked which input method they preferred, eight chose the glove and one chose bare-hand tracking.</p>
+    <div class="studyplots">
+      <figure>
+        <figcaption>Maze completion time</figcaption>
+        <span>Mean time in seconds</span>
+        <div>Bare hand <strong>403.87 s</strong></div><i style="--value:89.75%"></i>
+        <div>IMU glove <strong>103.63 s</strong></div><i style="--value:23.03%"></i>
+        <p>Participants finished <strong>5 minutes sooner</strong> on average (paired <em>p</em> = 0.0074).</p>
+      </figure>
+      <figure>
+        <figcaption>Perceived workload</figcaption>
+        <span>Mean NASA-TLX score (0–100)</span>
+        <div>Bare hand <strong>53.61</strong></div><i style="--value:53.61%"></i>
+        <div>IMU glove <strong>25.28</strong></div><i style="--value:25.28%"></i>
+        <p>The mean workload score fell by <strong>28.33 points</strong> (paired <em>p</em> = 0.0149).</p>
+      </figure>
+    </div>
+  </section>
+  <section id="citation">
+    <div class="cite"><h2>BibTeX</h2><button id="copy" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg> <span>Copy BibTeX</span></button></div>
+    <pre><code>@article{kwon2027microgesture,
+  author = {Kwon, Taein and Ristani, Ergys and Kang, Dongho and
+            Pollefeys, Marc and Guan, Li},
+  title = {Glove-based Microgesture Recognition Using Egocentric Vision and {IMU} Fusion},
+  journal = {IEEE Robotics and Automation Letters},
+  year = {2027},
+  volume = {12},
+  number = {1},
+  pages = {797--804},
+  doi = {10.1109/LRA.2026.3752314}
+}</code></pre>
+    <p class="doi"><a href="microgesture.bib" download>Download .bib</a> · <a href="https://doi.org/10.1109/LRA.2026.3752314">doi.org/10.1109/LRA.2026.3752314</a></p>
+  </section>
+</div>
+</main>
+<footer class="wrap"><a href="../../index.html">Taein Kwon</a><a href="../../publications/index.html">All publications</a></footer>
+<script>
+const points = [...document.querySelectorAll('[data-point]')];
+const setups = [...document.querySelectorAll('[data-setup]')];
+for (const control of [...points, ...setups]) control.onclick = () => {
+  const key = control.dataset.point || control.dataset.setup;
+  for (const point of points) point.setAttribute('aria-pressed', String(key === 'all' || point.dataset.point === key));
+  for (const option of setups) {
+    const active = option.dataset.setup === key;
+    option.setAttribute('aria-pressed', String(active));
+    if (active) document.querySelector('.placement output').textContent =
+      option.firstElementChild.textContent + ' · ' + option.lastElementChild.textContent;
+  }
+};
+const video = document.querySelector('video'), chapters = [...document.querySelectorAll('[data-time]')];
+for (const btn of chapters) btn.onclick = () => {
+  video.currentTime = Number(btn.dataset.time);
+  video.play().catch(() => video.focus());
+};
+video.addEventListener('timeupdate', () => {
+  const current = chapters.filter(btn => Number(btn.dataset.time) <= video.currentTime).pop();
+  chapters.forEach(btn => btn.setAttribute('aria-current', current === btn ? 'true' : 'false'));
+});
+const copy = document.getElementById('copy'), code = document.querySelector('code');
+let timer;
+copy.onclick = async () => {
+  let ok = false;
+  try {await navigator.clipboard.writeText(code.textContent); ok = true;}
+  catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(code);
+    try {ok = document.execCommand('copy');} catch {}
+    if (ok) selection.removeAllRanges();
+  }
+  copy.lastElementChild.textContent = ok ? 'Copied!' : 'Text selected';
+  clearTimeout(timer);
+  timer = setTimeout(() => copy.lastElementChild.textContent = 'Copy BibTeX',2500);
+};
+</script>
+</body>
+</html>
