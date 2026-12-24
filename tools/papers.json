@@ -21,7 +21,7 @@
   {
     "id": "efm",
     "title": "EfM: Simulation-Free Elastic Parameter Estimation from Observed Motion",
-    "authors": "Changmin Lee, <u>Taein Kwon</u>**, Tae-Kyun Kim**",
+    "authors": "Changmin Lee, <strong>Taein Kwon**</strong>, Tae-Kyun Kim**",
     "venue": "International Conference on Learning Representations (ICLR)",
     "year": 2027,
     "selected": true,
